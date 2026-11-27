@@ -1,0 +1,158 @@
+{
+ "hit_spark": {
+  "frames": 6,
+  "w": 24,
+  "h": 24,
+  "loop": false
+ },
+ "crit_burst": {
+  "frames": 8,
+  "w": 35,
+  "h": 35,
+  "loop": false
+ },
+ "slash_red": {
+  "frames": 7,
+  "w": 51,
+  "h": 51,
+  "loop": false
+ },
+ "pierce_streak": {
+  "frames": 7,
+  "w": 83,
+  "h": 25,
+  "loop": false
+ },
+ "spawn_ring": {
+  "frames": 8,
+  "w": 42,
+  "h": 42,
+  "loop": false
+ },
+ "taunt_ring": {
+  "frames": 8,
+  "w": 83,
+  "h": 83,
+  "loop": false
+ },
+ "quake_ring": {
+  "frames": 9,
+  "w": 102,
+  "h": 102,
+  "loop": false
+ },
+ "nature_ring": {
+  "frames": 9,
+  "w": 134,
+  "h": 134,
+  "loop": false
+ },
+ "heal_burst": {
+  "frames": 9,
+  "w": 42,
+  "h": 42,
+  "loop": false
+ },
+ "smoke_puff": {
+  "frames": 7,
+  "w": 42,
+  "h": 42,
+  "loop": false
+ },
+ "poison_cloud": {
+  "frames": 8,
+  "w": 45,
+  "h": 45,
+  "loop": false
+ },
+ "gust": {
+  "frames": 8,
+  "w": 90,
+  "h": 90,
+  "loop": false
+ },
+ "cross_blast": {
+  "frames": 9,
+  "w": 99,
+  "h": 99,
+  "loop": false
+ },
+ "death_soul": {
+  "frames": 9,
+  "w": 35,
+  "h": 35,
+  "loop": false
+ },
+ "guard_dome": {
+  "frames": 8,
+  "w": 102,
+  "h": 102,
+  "loop": true
+ },
+ "shield_bubble": {
+  "frames": 8,
+  "w": 40,
+  "h": 40,
+  "loop": true
+ },
+ "rage_aura": {
+  "frames": 8,
+  "w": 30,
+  "h": 30,
+  "loop": true
+ },
+ "ice_block": {
+  "frames": 6,
+  "w": 37,
+  "h": 37,
+  "loop": false
+ },
+ "proj_arrow": {
+  "frames": 4,
+  "w": 29,
+  "h": 7,
+  "loop": true
+ },
+ "proj_bolt": {
+  "frames": 4,
+  "w": 29,
+  "h": 7,
+  "loop": true
+ },
+ "proj_ice": {
+  "frames": 4,
+  "w": 29,
+  "h": 7,
+  "loop": true
+ },
+ "proj_snipe": {
+  "frames": 4,
+  "w": 29,
+  "h": 7,
+  "loop": true
+ },
+ "proj_orb": {
+  "frames": 4,
+  "w": 14,
+  "h": 14,
+  "loop": true
+ },
+ "proj_holy": {
+  "frames": 4,
+  "w": 14,
+  "h": 14,
+  "loop": true
+ },
+ "proj_leaf": {
+  "frames": 4,
+  "w": 14,
+  "h": 14,
+  "loop": true
+ },
+ "proj_poison": {
+  "frames": 4,
+  "w": 14,
+  "h": 14,
+  "loop": true
+ }
+}

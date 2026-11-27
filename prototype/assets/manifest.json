@@ -1,0 +1,225 @@
+﻿{
+    "game":  "Cross Squad",
+    "path_base":  "prototype/",
+    "generator":  "built-in image_gen",
+    "files":  [
+                  {
+                      "path":  "assets/board/arena.png",
+                      "format":  "png",
+                      "width":  512,
+                      "height":  1024
+                  },
+                  {
+                      "path":  "assets/skills/blink.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/crossBlast.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/execute.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/freeze.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/guardAura.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/healAll.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/healLowest.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/knockback.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/pierce.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/poison.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/quake.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/rage.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/shieldSelf.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/snipe.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/taunt.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/skills/volley.png",
+                      "format":  "png",
+                      "width":  128,
+                      "height":  128
+                  },
+                  {
+                      "path":  "assets/units/archer.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/berserker.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/dragoon.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/druid.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/executioner.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/frost.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/giant.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/knight.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/mage.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/nun.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/paladin.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/poisoner.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/rogue.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/shield.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/spear.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/units/xbow.png",
+                      "format":  "png",
+                      "width":  256,
+                      "height":  256,
+                      "transparent_background":  true
+                  },
+                  {
+                      "path":  "assets/manifest.json",
+                      "format":  "json"
+                  }
+              ]
+}

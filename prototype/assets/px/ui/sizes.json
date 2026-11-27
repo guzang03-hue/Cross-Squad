@@ -1,0 +1,402 @@
+{
+ "panel_parchment": [
+  26,
+  26
+ ],
+ "panel_stone": [
+  26,
+  26
+ ],
+ "panel_wood": [
+  26,
+  26
+ ],
+ "panel_cloth": [
+  26,
+  26
+ ],
+ "btn_blue": [
+  30,
+  13
+ ],
+ "btn_red": [
+  30,
+  13
+ ],
+ "btn_gold": [
+  30,
+  13
+ ],
+ "btn_wood": [
+  30,
+  13
+ ],
+ "slot_frame": [
+  25,
+  25
+ ],
+ "slot_locked": [
+  25,
+  25
+ ],
+ "scroll_track": [
+  10,
+  35
+ ],
+ "scroll_thumb": [
+  10,
+  21
+ ],
+ "bar_frame": [
+  30,
+  10
+ ],
+ "ribbon": [
+  30,
+  15
+ ],
+ "ring_avatar": [
+  26,
+  26
+ ],
+ "tab_wood": [
+  33,
+  14
+ ],
+ "ic_gold": [
+  16,
+  14
+ ],
+ "ic_gem": [
+  16,
+  14
+ ],
+ "ic_trophy": [
+  16,
+  14
+ ],
+ "ic_sword": [
+  10,
+  16
+ ],
+ "ic_heart": [
+  16,
+  14
+ ],
+ "ic_shield": [
+  15,
+  16
+ ],
+ "ic_timer": [
+  13,
+  16
+ ],
+ "ic_lock": [
+  14,
+  16
+ ],
+ "ic_star": [
+  16,
+  15
+ ],
+ "ic_vs": [
+  16,
+  15
+ ],
+ "ic_tab_map": [
+  16,
+  14
+ ],
+ "ic_tab_barracks": [
+  16,
+  15
+ ],
+ "ic_tab_shop": [
+  16,
+  15
+ ],
+ "flag_blue": [
+  15,
+  16
+ ],
+ "flag_red": [
+  15,
+  16
+ ],
+ "chest_common": [
+  32,
+  25
+ ],
+ "chest_rare": [
+  32,
+  25
+ ],
+ "chest_epic": [
+  32,
+  25
+ ],
+ "chest_legend": [
+  32,
+  21
+ ],
+ "card_back": [
+  25,
+  32
+ ],
+ "chest_common_open": [
+  31,
+  32
+ ],
+ "chest_rare_open": [
+  32,
+  32
+ ],
+ "chest_epic_open": [
+  31,
+  32
+ ],
+ "chest_legend_open": [
+  32,
+  25
+ ],
+ "castle": [
+  24,
+  23
+ ],
+ "card_blue": [
+  23,
+  30
+ ],
+ "card_red": [
+  23,
+  30
+ ],
+ "card_green": [
+  23,
+  30
+ ],
+ "card_stone": [
+  23,
+  30
+ ],
+ "map_pad": [
+  16,
+  10
+ ],
+ "sel_ring": [
+  16,
+  16
+ ],
+ "timer_badge": [
+  16,
+  16
+ ],
+ "hp_frame": [
+  24,
+  7
+ ],
+ "ic_undo": [
+  16,
+  15
+ ],
+ "ic_broom": [
+  14,
+  16
+ ],
+ "ic_wand": [
+  13,
+  16
+ ],
+ "ic_check": [
+  16,
+  13
+ ],
+ "ic_fast": [
+  16,
+  14
+ ],
+ "ic_flag_white": [
+  15,
+  16
+ ],
+ "ic_close": [
+  16,
+  16
+ ],
+ "ic_gear": [
+  16,
+  16
+ ],
+ "taunt": [
+  20,
+  20
+ ],
+ "shieldSelf": [
+  20,
+  20
+ ],
+ "pierce": [
+  20,
+  20
+ ],
+ "blink": [
+  20,
+  20
+ ],
+ "snipe": [
+  20,
+  20
+ ],
+ "crossBlast": [
+  20,
+  20
+ ],
+ "healLowest": [
+  20,
+  20
+ ],
+ "knockback": [
+  20,
+  20
+ ],
+ "quake": [
+  20,
+  20
+ ],
+ "volley": [
+  20,
+  20
+ ],
+ "healAll": [
+  20,
+  20
+ ],
+ "rage": [
+  20,
+  20
+ ],
+ "guardAura": [
+  20,
+  20
+ ],
+ "poison": [
+  20,
+  20
+ ],
+ "freeze": [
+  20,
+  20
+ ],
+ "execute": [
+  20,
+  20
+ ],
+ "stunShot": [
+  20,
+  20
+ ],
+ "meditate": [
+  20,
+  20
+ ],
+ "haste": [
+  20,
+  20
+ ],
+ "shadowStrike": [
+  20,
+  20
+ ],
+ "firebomb": [
+  20,
+  20
+ ],
+ "stoneSkin": [
+  20,
+  20
+ ],
+ "spearThrow": [
+  20,
+  20
+ ],
+ "meteor": [
+  20,
+  20
+ ],
+ "ic_tab_lobby": [
+  12,
+  16
+ ],
+ "lay_header": [
+  39,
+  13
+ ],
+ "lay_shelf": [
+  155,
+  51
+ ],
+ "lay_bottombar": [
+  153,
+  16
+ ],
+ "lay_scroll": [
+  32,
+  37
+ ],
+ "lay_scoreboard": [
+  38,
+  16
+ ],
+ "lay_tray": [
+  39,
+  16
+ ],
+ "card_violet": [
+  17,
+  23
+ ],
+ "card_gold": [
+  18,
+  23
+ ],
+ "card_sky": [
+  18,
+  23
+ ],
+ "slot_c_locked": [
+  26,
+  34
+ ],
+ "slot_c_unlock": [
+  26,
+  34
+ ],
+ "slot_c_ready": [
+  26,
+  34
+ ],
+ "slot_c_empty": [
+  26,
+  34
+ ],
+ "btn_plus": [
+  14,
+  14
+ ],
+ "ic_up": [
+  19,
+  20
+ ],
+ "cur_bar": [
+  31,
+  10
+ ],
+ "lv_strip": [
+  27,
+  9
+ ],
+ "tag_navy": [
+  24,
+  14
+ ]
+}

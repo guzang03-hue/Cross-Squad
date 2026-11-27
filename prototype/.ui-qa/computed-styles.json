@@ -1,0 +1,546 @@
+[
+  {
+    "selector": "deck-panel px-stone",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/panel_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 28,
+      "y": 163.6666717529297,
+      "width": 304,
+      "height": 189.6666717529297,
+      "top": 163.6666717529297,
+      "right": 332,
+      "bottom": 353.3333435058594,
+      "left": 28
+    }
+  },
+  {
+    "selector": "tile r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 36,
+      "y": 200.33334350585938,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 200.33334350585938,
+      "right": 103.5,
+      "bottom": 267.8333435058594,
+      "left": 36
+    }
+  },
+  {
+    "selector": "tile r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 109.5,
+      "y": 204.33334350585938,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 204.33334350585938,
+      "right": 177,
+      "bottom": 271.8333435058594,
+      "left": 109.5
+    }
+  },
+  {
+    "selector": "tile r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 204.33334350585938,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 204.33334350585938,
+      "right": 250.5,
+      "bottom": 271.8333435058594,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 256.5,
+      "y": 204.33334350585938,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 204.33334350585938,
+      "right": 324,
+      "bottom": 271.8333435058594,
+      "left": 256.5
+    }
+  },
+  {
+    "selector": "tile r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 36,
+      "y": 277.8333435058594,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 277.8333435058594,
+      "right": 103.5,
+      "bottom": 345.3333435058594,
+      "left": 36
+    }
+  },
+  {
+    "selector": "tile r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 109.5,
+      "y": 277.8333435058594,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 277.8333435058594,
+      "right": 177,
+      "bottom": 345.3333435058594,
+      "left": 109.5
+    }
+  },
+  {
+    "selector": "tile r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 277.8333435058594,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 277.8333435058594,
+      "right": 250.5,
+      "bottom": 345.3333435058594,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 256.5,
+      "y": 277.8333435058594,
+      "width": 67.5,
+      "height": 67.5,
+      "top": 277.8333435058594,
+      "right": 324,
+      "bottom": 345.3333435058594,
+      "left": 256.5
+    }
+  },
+  {
+    "selector": "roster-wrap px-parch",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/panel_parchment.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 28,
+      "y": 357.3333435058594,
+      "width": 304,
+      "height": 343.1354064941406,
+      "top": 357.3333435058594,
+      "right": 332,
+      "bottom": 700.46875,
+      "left": 28
+    }
+  },
+  {
+    "selector": "tile  r-epic ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_violet.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 403.3333435058594,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 403.3333435058594,
+      "right": 105.5,
+      "bottom": 468.8333435058594,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile  r-epic ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_violet.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 403.3333435058594,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 403.3333435058594,
+      "right": 177,
+      "bottom": 468.8333435058594,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile  r-epic ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_violet.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 403.3333435058594,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 403.3333435058594,
+      "right": 248.5,
+      "bottom": 468.8333435058594,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile  r-epic ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_violet.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 403.3333435058594,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 403.3333435058594,
+      "right": 320,
+      "bottom": 468.8333435058594,
+      "left": 254.5
+    }
+  },
+  {
+    "selector": "tile in-deck r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 500.8333435058594,
+      "width": 65.5,
+      "height": 65.50003051757812,
+      "top": 500.8333435058594,
+      "right": 105.5,
+      "bottom": 566.3333740234375,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile in-deck r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 500.8333435058594,
+      "width": 65.5,
+      "height": 65.50003051757812,
+      "top": 500.8333435058594,
+      "right": 177,
+      "bottom": 566.3333740234375,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile in-deck r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 500.8333435058594,
+      "width": 65.5,
+      "height": 65.50003051757812,
+      "top": 500.8333435058594,
+      "right": 248.5,
+      "bottom": 566.3333740234375,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile  r-rare ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_sky.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 500.8333435058594,
+      "width": 65.5,
+      "height": 65.50003051757812,
+      "top": 500.8333435058594,
+      "right": 320,
+      "bottom": 566.3333740234375,
+      "left": 254.5
+    }
+  },
+  {
+    "selector": "tile in-deck r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 598.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 598.3333740234375,
+      "right": 105.5,
+      "bottom": 663.8333740234375,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile in-deck r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 598.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 598.3333740234375,
+      "right": 177,
+      "bottom": 663.8333740234375,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile in-deck r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 598.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 598.3333740234375,
+      "right": 248.5,
+      "bottom": 663.8333740234375,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile in-deck r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 598.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 598.3333740234375,
+      "right": 320,
+      "bottom": 663.8333740234375,
+      "left": 254.5
+    }
+  },
+  {
+    "selector": "tile in-deck r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 695.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 695.8333740234375,
+      "right": 105.5,
+      "bottom": 761.3333740234375,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile  r-common ",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 695.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 695.8333740234375,
+      "right": 177,
+      "bottom": 761.3333740234375,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile r-rare unowned",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 695.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 695.8333740234375,
+      "right": 248.5,
+      "bottom": 761.3333740234375,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile r-legend unowned",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 695.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 695.8333740234375,
+      "right": 320,
+      "bottom": 761.3333740234375,
+      "left": 254.5
+    }
+  },
+  {
+    "selector": "tile r-common unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 793.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 793.3333740234375,
+      "right": 105.5,
+      "bottom": 858.8333740234375,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile r-common unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 793.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 793.3333740234375,
+      "right": 177,
+      "bottom": 858.8333740234375,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile r-rare unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 793.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 793.3333740234375,
+      "right": 248.5,
+      "bottom": 858.8333740234375,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile r-rare unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 793.3333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 793.3333740234375,
+      "right": 320,
+      "bottom": 858.8333740234375,
+      "left": 254.5
+    }
+  },
+  {
+    "selector": "tile r-rare unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 40,
+      "y": 890.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 890.8333740234375,
+      "right": 105.5,
+      "bottom": 956.3333740234375,
+      "left": 40
+    }
+  },
+  {
+    "selector": "tile r-epic unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 111.5,
+      "y": 890.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 890.8333740234375,
+      "right": 177,
+      "bottom": 956.3333740234375,
+      "left": 111.5
+    }
+  },
+  {
+    "selector": "tile r-epic unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 183,
+      "y": 890.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 890.8333740234375,
+      "right": 248.5,
+      "bottom": 956.3333740234375,
+      "left": 183
+    }
+  },
+  {
+    "selector": "tile r-legend unowned locked-hero",
+    "source": "url(\"http://127.0.0.1:8765/assets/px/ui/card_stone.png\")",
+    "slice": "4 fill",
+    "width": "12px",
+    "rect": {
+      "x": 254.5,
+      "y": 890.8333740234375,
+      "width": 65.5,
+      "height": 65.5,
+      "top": 890.8333740234375,
+      "right": 320,
+      "bottom": 956.3333740234375,
+      "left": 254.5
+    }
+  }
+]

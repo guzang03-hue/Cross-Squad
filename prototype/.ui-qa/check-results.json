@@ -1,0 +1,12 @@
+[
+  {
+    "script": "check.py",
+    "exit_code": 0,
+    "pageerror": false
+  },
+  {
+    "script": "mobile.py",
+    "exit_code": 0,
+    "pageerror": false
+  }
+]

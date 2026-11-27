@@ -1,0 +1,659 @@
+/* 얇은 테두리 키트 (tools/bake_thin.py)
+   모든 패널, 버튼, 카드 프레임은 남색 외곽선 1도트와 색 띠 2도트다. 9-slice 는 4도트(화면 12px)로 통일한다.
+   border-width 는 글자가 들어갈 안쪽 여백이고, 그림 테두리 폭(border-image-width)과 따로 정한다. */
+
+/* 패널 */
+.px-parch, .px-wood, .px-stone, .px-cloth, .sheet, .co-summary, .guide-bubble, .overlay .banner,
+.result .trophy-line, .result .reward-chest, .result .reward-full, .result .new-arena {
+  border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 12px !important;
+}
+
+/* 버튼: 위 2도트 밝은 띠, 아래 2도트 어두운 띠 */
+.px-btn, .primary, .battle-btn, .ghost, .gem-btn, .up-btn, .mode-row button, .dev button, .actions.tools .tool {
+  border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 9px 12px !important;
+}
+
+/* 카드 프레임: 아래 이름 띠가 없어졌으므로 네 변 모두 같은 두께. 안쪽 배치는 기존 border-width 를 유지한다 */
+.tile, .card, .pcard, .cc-front, .sum-card {
+  border-image-slice: 4 fill !important; border-image-width: 12px !important;
+}
+
+/* 레이아웃 구조물 */
+.hdr { border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 9px 24px !important; }
+.hud { border-image-slice: 4 fill !important; border-image-width: 12px !important; }
+.lists, .bench { border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 12px !important; }
+.contract { border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 18px 15px !important; }
+.result-head { border-image-slice: 4 5 fill !important; border-image-width: 12px 15px !important; }
+.px-bar { border-image-slice: 4 fill !important; border-image-width: 12px !important; border-width: 9px !important; }
+.roster::-webkit-scrollbar-track, .roster::-webkit-scrollbar-thumb {
+  border-image-slice: 4 fill !important; border-image-width: 12px 9px !important; border-width: 12px 9px !important;
+}
+
+/* 글자가 커졌을 때 줄바꿈 깨짐 방지 */
+.card .meta .rng, .lab, .turn-badge, .tile .t-lv { white-space: nowrap; }
+.lab { width: auto !important; min-width: 90px; padding: 2px 6px !important; }
+.card .skill { display: block !important; overflow: hidden; }
+.card .skill img { float: left; margin: 0 6px 3px 0; }
+#ready, .actions .px-btn, .actions button { white-space: nowrap; }
+
+/* ── 배색: 역할과 희귀도 ── */
+:root {
+  --role-tank: #6b7a99; --role-warrior: #e0702a; --role-caster: #8a5cc7; --role-archer: #1fa463;
+  --r-common: #8a90a0; --r-rare: #3fa7d6; --r-epic: #8a5cc7; --r-legend: #f5b324;
+}
+.tile.r-common, .card.r-common, .cc-front, .sum-card.r-common { border-image-source: url("assets/px/ui/card_stone.png") !important; }
+.tile.r-rare, .card.r-rare, .co-card.r-rare .cc-front, .sum-card.r-rare { border-image-source: url("assets/px/ui/card_sky.png") !important; }
+.tile.r-epic, .card.r-epic, .co-card.r-epic .cc-front, .sum-card.r-epic { border-image-source: url("assets/px/ui/card_violet.png") !important; }
+.tile.r-legend, .card.r-legend, .co-card.r-legend .cc-front, .sum-card.r-legend { border-image-source: url("assets/px/ui/card_gold.png") !important; }
+.tile.unowned { border-image-source: url("assets/px/ui/card_stone.png") !important; }
+
+/* ── 분배 카드: 초상화, 이름과 레벨, 역할 칩, 스킬 아이콘만 ── */
+.contract .pair { gap: 12px; }
+.card { border-width: 12px !important; display: flex; flex-direction: column; align-items: center; cursor: pointer; touch-action: manipulation; user-select: none; }
+.card .art { height: 162px !important; width: 100%; display: grid !important; place-items: end center; }
+.card .art img { width: 120px !important; height: 162px !important; object-fit: contain; }
+.card .role-chip { position: absolute; left: -6px; top: -6px; color: #fff; font-size: var(--fs, 16px); line-height: 1.2; padding: 0 6px; border: 3px solid var(--ink); white-space: nowrap; }
+.card.role-tank .role-chip { background: var(--role-tank); }
+.card.role-warrior .role-chip { background: var(--role-warrior); }
+.card.role-caster .role-chip { background: var(--role-caster); }
+.card.role-archer .role-chip { background: var(--role-archer); }
+.card .sk { position: absolute; right: -6px; top: -6px; width: 40px; height: 40px; }
+.card .sk img { width: 40px !important; height: 40px !important; display: block; }
+.card .name { width: 100%; justify-content: center !important; gap: 8px; font-size: var(--fs, 16px); line-height: 1.3; margin-top: 3px; white-space: nowrap; }
+.card .name b { color: var(--me); font-weight: 400; }
+.card.chosen { transform: translateY(-6px); }
+.card.chosen::after { content: "내 병사"; position: absolute; left: 50%; top: 40%; transform: translateX(-50%) rotate(-8deg); background: var(--me); color: #fff; font-size: var(--fs, 16px); padding: 2px 6px; border: 3px solid var(--ink); white-space: nowrap; }
+.card.gone { opacity: 0.75; }
+#status { display: none !important; }
+
+/* 길게 누르면 뜨는 카드 상세 */
+.peek { position: absolute; left: 30px; right: 30px; top: 640px; z-index: 80; padding: 6px 9px; color: var(--ink); font-size: var(--fs, 16px); line-height: 1.35; }
+.peek .pk-head { display: flex; align-items: center; gap: 8px; }
+.peek .pk-head img { width: 40px; height: 40px; }
+.peek p { margin: 6px 0; }
+.peek .pk-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.peek .pk-stats img { width: 32px; height: 32px; vertical-align: middle; }
+
+/* ── 병영 타일: 작은 카드 일러스트 26x35 도트(78x105) ── */
+.tile { border-width: 9px !important; height: 123px !important; }
+.tile .t-art { inset: 0 !important; place-items: end center; }
+.tile .t-art img, .deck-grid .tile .t-art img { width: 78px !important; height: 105px !important; }
+.deck-grid .tile { height: 123px !important; }
+.tile .t-lv { left: -6px !important; top: -6px !important; }
+.tile .t-up { right: -6px !important; top: -6px !important; }
+.tile .t-prog { left: -3px !important; right: -3px !important; bottom: -3px !important; }
+.tile .t-name { bottom: calc(-12px - var(--fs, 16px) - 6px) !important; left: -9px !important; right: -9px !important; }
+.cd-art img, .cc-art img { width: 120px !important; height: 162px !important; }
+.sc-art img { width: 78px !important; height: 105px !important; }
+
+/* ── 덱 편성 ── */
+.deck-tabs { display: flex; gap: 6px; padding: 0 6px; }
+.deck-tabs .dtab { flex: 1; font-family: var(--px); font-size: var(--fs, 16px); color: #fff; background: var(--wood); border: 3px solid var(--ink); padding: 3px 0; cursor: pointer; text-shadow: 2px 2px 0 var(--ink); }
+.deck-tabs .dtab.on { background: var(--gold); color: var(--ink); text-shadow: none; }
+.barracks .sec-title { flex-wrap: nowrap; }
+.deck-order { display: inline-flex; gap: 4px; margin-left: 6px; }
+.deck-order .dmove { font-family: var(--px); font-size: var(--fs, 16px); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: 0 6px; cursor: pointer; }
+.deck-order .dmove:disabled { opacity: 0.4; cursor: default; }
+.dslot { position: relative; cursor: pointer; }
+.dslot.sel .tile { transform: translateY(-6px); }
+.dslot.sel::after { content: ""; position: absolute; inset: -9px -3px -3px; border: 3px solid var(--gold); pointer-events: none; }
+.tile.in-deck::before { content: ""; position: absolute; right: -12px; top: -12px; z-index: 3; width: 32px; height: 32px; background: url("assets/px/ui/flag_blue.png") 0 0 / 32px 32px no-repeat; }
+.barracks.editing .roster .tile:not(.unowned) { cursor: copy; }
+.barracks.editing .roster-wrap .sec-title small { background: var(--enemy); color: #fff; cursor: pointer; }
+
+.barracks .sec-title small { white-space: nowrap; }
+.deck-order { margin-left: 6px; }
+.cd-art { width: 126px !important; height: 168px !important; border: 3px solid var(--ink) !important; background: var(--paper-d) !important; overflow: hidden; }
+.cd-art > img { width: 120px !important; height: 162px !important; object-fit: fill !important; }
+
+/* ── 분배 아래: 내 덱 / 상대 덱 두 패널, 아이콘만 ── */
+.guide-bubble { white-space: nowrap; flex-wrap: nowrap !important; overflow: hidden; }
+.dlists { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.dpanel { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 3px 6px; }
+.dpanel .dp-tag { position: absolute; left: -6px; top: -12px; z-index: 2; color: #fff; font-size: var(--fs, 16px); line-height: 1.2; padding: 0 6px; border: 3px solid var(--ink); white-space: nowrap; }
+.dpanel.me .dp-tag { background: var(--me); }
+.dpanel.opp .dp-tag { background: var(--enemy); }
+.drow { display: grid; grid-template-columns: repeat(4, 84px); justify-content: center; gap: 12px; }
+.ds { position: relative; width: 84px; height: 111px; border: 3px solid var(--ink); background: var(--paper-d); display: grid; place-items: end center; overflow: hidden; }
+.ds img { width: 78px; height: 105px; display: block; }
+.ds.empty { background: rgba(27, 35, 64, 0.12); border-color: rgba(27, 35, 64, 0.35); border-style: dashed; }
+.ds.mine { background: #cfdcfb; border-color: var(--me); box-shadow: inset 0 0 0 3px var(--ink); }
+.ds.recv { background: #c9ecd6; border-color: var(--good); box-shadow: inset 0 0 0 3px var(--ink); }
+.ds.given { background: #f8d2cf; border-color: var(--enemy); box-shadow: inset 0 0 0 3px var(--ink); }
+.ds.q { background: var(--ink); place-items: center; }
+.ds.q img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0.9; }
+.ds.q b { position: relative; z-index: 1; color: #fff; font-size: var(--fl, 32px); text-shadow: 3px 3px 0 var(--ink); }
+
+/* 글자가 아이콘을 가리지 않도록: 칩과 태그는 그림 위가 아니라 별도 줄에 둔다 */
+.card .chead { width: 100%; display: flex; justify-content: space-between; align-items: center; height: 42px; margin-bottom: 3px; }
+.card .role-chip, .card .sk { position: static !important; }
+.card .sk { width: 40px; height: 40px; }
+.card .art { height: 162px !important; }
+.card.chosen::after, .card.gone::after { top: auto !important; bottom: -3px; transform: translateX(-50%) !important; }
+.dpanel { padding: 3px 6px 6px !important; }
+.dpanel .dp-head { display: flex; height: calc(var(--fs, 16px) * 1.2 + 6px); }
+.dpanel .dp-tag { position: static !important; }
+
+/* ── 점수판: 양쪽 닉네임과 트로피, 가운데 모드 아이콘, 3판 2선승 라운드 칸과 승리 별 ── */
+.hud { height: auto !important; min-height: 84px; border-width: 12px 15px !important; grid-template-columns: 1fr auto 1fr !important; gap: 6px !important; padding: 0 !important; }
+.hud .hs { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hud .hs.opp { flex-direction: row-reverse; text-align: right; }
+.hud .who { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; font-size: var(--fs, 16px); }
+.hud .who b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud .me .who b { color: var(--me); } .hud .opp .who b { color: var(--enemy); }
+.hud .who .tr { display: inline-flex; align-items: center; gap: 2px; color: var(--ink); white-space: nowrap; }
+.hud .hs.opp .who .tr { justify-content: flex-end; }
+.hud .who .tr img { width: 32px; height: 32px; margin: -6px 0; }
+.hud .wins { display: inline-flex; gap: 0; flex: none; }
+.hud .wins i img { width: 32px; height: 32px; display: block; filter: grayscale(1) brightness(0.6) opacity(0.5); }
+.hud .wins i.on img { filter: none; }
+.hud-mid { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.hud .mode-badge { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; padding: 0 6px 0 2px !important; line-height: 1.2; }
+.hud .mode-badge img { width: 32px; height: 32px; margin: -6px 0; }
+.hud .rpips { display: inline-flex; gap: 3px; }
+.hud .rpips i { width: 15px; height: 15px; border: 3px solid var(--ink); background: var(--paper); }
+.hud .rpips i.done { background: var(--stone); }
+.hud .rpips i.now { background: var(--gold); }
+
+/* ── 로비: 아레나 11단계 세로 길 + 단계 정보 + 덱 프리셋 + 출정 ── */
+.home .tab-body .map-node, .home .tab-body .campaign { display: none !important; }
+.stage-map { position: absolute; left: 0; right: 0; top: 96px; height: 520px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; z-index: 10; }
+.stage-map::-webkit-scrollbar { display: none; }
+.sm-inner { position: relative; width: 480px; }
+.sd { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--paper); border: 3px solid var(--ink); }
+.sd.done { background: var(--gold); }
+.sn { position: absolute; width: 66px; height: 66px; margin: -33px 0 0 -33px; display: grid; place-items: center; border: 3px solid var(--ink); background: var(--stone); box-shadow: inset 0 -6px 0 rgba(27, 35, 64, 0.35), 0 6px 0 var(--ink); cursor: pointer; }
+.sn b { font-size: var(--fl, 32px); color: #fff; text-shadow: 3px 3px 0 var(--ink); font-weight: 400; }
+.sn.done { background: var(--me-l); }
+.sn.done b { color: var(--paper); }
+.sn.now { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold); }
+.sn.now b { color: var(--ink); text-shadow: 3px 3px 0 #fff; }
+.sn.locked { background: #4a5276; }
+.sn.locked b { color: #9aa3c4; text-shadow: none; }
+.sn-lock { position: absolute; right: -12px; bottom: -12px; width: 32px; height: 32px; }
+.sn-lock img { width: 32px; height: 32px; }
+.sn-me { position: absolute; left: 50%; bottom: 66px; width: 72px; height: 72px; margin-left: -36px; animation: bob 0.8s steps(2) infinite; }
+.sn-me .ring { position: absolute; inset: 0; width: 72px; height: 72px; z-index: 2; }
+.sn-me .face { position: absolute; left: 9px; top: 9px; width: 54px; height: 54px; overflow: hidden; background: var(--me-l); }
+.sn-me .face img { width: 78px; height: 105px; margin: -6px 0 0 -12px; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+.stage-info { position: absolute; left: 12px; right: 12px; top: 620px; z-index: 15; display: flex; flex-direction: column; gap: 3px; font-size: var(--fs, 16px); }
+.stage-info .si-name { white-space: nowrap; overflow: hidden; }
+.stage-info .si-name b { color: var(--gold-l); font-weight: 400; margin-right: 6px; }
+.stage-info .si-bar { display: flex; align-items: center; gap: 6px; }
+.stage-info .si-bar .px-bar { flex: 1; height: 27px; }
+.stage-info .si-bar span { white-space: nowrap; display: inline-flex; align-items: center; }
+.stage-info .si-bar span img { width: 32px; height: 32px; margin: -6px 0; }
+
+.deck-preview { position: absolute; left: 12px; right: 12px; top: 712px; z-index: 15; padding: 0; }
+.deck-preview .dp-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.deck-preview .dp-title { font-size: var(--fs, 16px); color: var(--ink); white-space: nowrap; }
+.deck-preview .dp-pick { display: inline-flex; gap: 3px; }
+.deck-preview .dp-pick button, .deck-preview .dp-edit { font-family: var(--px); font-size: var(--fs, 16px); border: 3px solid var(--ink); background: var(--paper); color: var(--ink); padding: 0 6px; line-height: 1.2; cursor: pointer; }
+.deck-preview .dp-pick button.on { background: var(--gold); }
+.deck-preview .dp-edit { margin-left: auto; background: var(--me); color: #fff; }
+.deck-preview .dp-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.deck-preview .dp-c { height: 57px; border: 3px solid var(--ink); background: var(--paper); overflow: hidden; display: grid; place-items: start center; }
+.deck-preview .dp-c img { width: 52px; height: 70px; margin-top: -3px; }
+.deck-preview .dp-c.r-rare { background: #cdeaf7; } .deck-preview .dp-c.r-epic { background: #e2d4f4; } .deck-preview .dp-c.r-legend { background: #fde9b3; }
+
+.sortie { position: absolute !important; left: 100px; right: 100px; top: 828px; height: 54px; z-index: 15; font-size: var(--fl, 32px) !important; }
+.stage-map { height: 500px; }
+.stage-info { top: 600px; }
+.deck-preview { top: 690px; }
+.sortie { top: 806px; height: 57px; }
+
+/* ══ 병영 카드: 그림 꽉, 레벨은 아래쪽 작게, 카드 밖 아래에 카드 개수 ══ */
+.tile { overflow: visible; }
+.tile .t-name, .tile .t-up { display: none !important; }
+.tile .t-lv { position: absolute !important; left: 50% !important; right: auto !important; top: auto !important; bottom: -6px !important; transform: translateX(-50%); background: var(--ink) !important; color: #fff; font-size: var(--fs, 16px); line-height: 1.1; padding: 0 6px !important; border: none !important; white-space: nowrap; z-index: 2; }
+.tile.unowned .t-lv { color: #9aa3c4; }
+.tile .t-prog { position: absolute !important; left: -9px !important; right: -9px !important; top: auto !important; bottom: calc(-12px - var(--fs, 16px) - 6px) !important; height: calc(var(--fs, 16px) + 6px) !important; background: var(--ink) !important; border: 3px solid var(--ink) !important; z-index: 2; }
+.tile .t-prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--me) !important; }
+.tile .t-prog.full i { background: var(--good) !important; }
+.tile .t-prog .t-cnt { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: var(--fs, 16px); line-height: 1; text-shadow: 2px 2px 0 var(--ink); }
+.barracks .roster .card-grid { row-gap: calc(var(--fs, 16px) + 24px) !important; padding: 6px 12px calc(var(--fs, 16px) + 15px) !important; column-gap: 15px !important; }
+
+/* 스크롤바 없이 손가락과 휠로 자연스럽게 */
+.roster, .stage-map, .tab-body, .chest-info, .sheet { scrollbar-width: none !important; -ms-overflow-style: none; }
+.roster::-webkit-scrollbar, .stage-map::-webkit-scrollbar, .sheet::-webkit-scrollbar { display: none !important; width: 0 !important; }
+.roster, .stage-map { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; scroll-behavior: smooth; }
+.barracks .roster { padding-right: 0 !important; }
+
+/* ── 하단 탭: 늘어나서 깨지던 판자 이미지 대신 9-slice 버튼 판자, 아이콘은 위, 글자는 판자 안 ── */
+.tabbar { height: 96px !important; background: var(--wood) !important; border-top: 3px solid var(--ink) !important; padding: 0 9px !important; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 9px; align-items: stretch !important; }
+.tabbar button { position: relative; height: auto !important; transform: none !important; font-size: 0 !important; background: none !important; border: none !important; padding: 0 !important; display: block; cursor: pointer; }
+.tabbar button::before { content: attr(data-label) !important; position: absolute; left: 0; right: 0; bottom: 6px; top: auto !important; height: auto !important; inset: auto 0 6px 0 !important; z-index: 1; filter: none !important;
+  display: block; text-align: center; font-size: var(--fs, 16px); line-height: 1.2; color: #fff; text-shadow: 2px 2px 0 var(--ink); background: none !important;
+  border: solid transparent; border-width: 6px 9px; border-image: url("assets/px/ui/btn_wood.png") 4 fill / 12px / 0 stretch; }
+.tabbar button::after { content: none !important; }
+.tabbar button.on::before { border-image-source: url("assets/px/ui/btn_gold.png"); color: var(--ink); text-shadow: none; }
+.tabbar button .ti { position: absolute !important; left: 50% !important; top: -18px !important; transform: translateX(-50%) !important; width: 48px !important; height: 48px !important; margin: 0 !important; z-index: 2; filter: grayscale(0.5) brightness(0.9); }
+.tabbar button.on .ti { filter: none; top: -24px !important; }
+.tabbar button .ti img { width: 48px !important; height: 48px !important; display: block; }
+.tabbar button:disabled { opacity: 0.6; }
+.tabbar .badge { z-index: 3; top: -18px !important; }
+.shelf { bottom: 96px !important; }
+.barracks { bottom: 102px !important; }
+.stage-map { scroll-behavior: auto !important; }
+.tabbar { height: calc(var(--fs, 16px) * 1.2 + 60px) !important; }
+.tabbar button .ti { top: auto !important; bottom: calc(var(--fs, 16px) * 1.2 + 12px) !important; }
+.tabbar button.on .ti { top: auto !important; bottom: calc(var(--fs, 16px) * 1.2 + 18px) !important; }
+.shelf { bottom: calc(var(--fs, 16px) * 1.2 + 60px) !important; }
+.barracks { bottom: calc(var(--fs, 16px) * 1.2 + 66px) !important; }
+
+/* ══ 로비: 클래시형 (연한 배경, 가운데 아레나, 덱 프리셋, 전투, 상자 4칸) ══ */
+:root { --tabH: calc(var(--fs, 16px) * 1.2 + 60px); }
+.home { background: #b8d3f2 url("assets/px/bg_lobby.png") 0 0 / 480px 1119px no-repeat !important; }
+.hdr, .mode-row, .dev, .stage-map, .stage-info { display: none !important; }
+.top2 { position: absolute; left: 9px; right: 9px; top: 6px; z-index: 30; display: flex; flex-direction: column; gap: 6px; }
+.top2 .cur-row { display: flex; justify-content: flex-end; gap: 18px; }
+.top2 .cbar, .top2 .tbar { position: relative; height: 45px; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; color: var(--ink); font-size: var(--fs, 16px); border: solid transparent; border-width: 9px; border-image: url("assets/px/ui/panel_parchment.png") 4 fill / 12px / 0 stretch; }
+.top2 .cbar { width: 171px; padding: 0 30px 0 30px; }
+.top2 .cbar b, .top2 .tbar b { font-weight: 400; }
+.top2 .cbar .ci, .top2 .tbar .ci { position: absolute; left: -27px; top: 50%; margin-top: -24px; }
+.top2 .cbar .plus { position: absolute; right: -15px; top: 50%; margin-top: -21px; display: block; line-height: 0; }
+.top2 .prof-row { display: flex; align-items: center; gap: 9px; height: 66px; }
+.top2 .av { position: relative; width: 66px; height: 66px; flex: none; }
+.top2 .av .ring { position: absolute; left: -6px; top: -6px; z-index: 2; }
+.top2 .av .face { position: absolute; left: 6px; top: 6px; width: 54px; height: 54px; overflow: hidden; background: var(--me-l); display: grid; place-items: start center; }
+.top2 .who { flex: 1; min-width: 0; color: var(--ink); font-size: var(--fs, 16px); white-space: nowrap; overflow: hidden; }
+.top2 .who b { font-weight: 400; }
+.top2 .tbar { min-width: 126px; padding: 0 9px 0 27px; color: var(--ink); }
+.top2 .gear { width: 57px; height: 57px; flex: none; padding: 0; cursor: pointer; border: solid transparent; border-width: 9px; border-image: url("assets/px/ui/btn_blue.png") 4 fill / 12px / 0 stretch; background: none; display: grid; place-items: center; }
+
+/* 가운데 현재 아레나 */
+.arena-show { position: absolute; left: 12px; right: 12px; top: 138px; bottom: calc(var(--tabH) + 360px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; z-index: 10; }
+.arena-show .as-img img { width: 216px; }
+.arena-show .as-plate { display: flex; gap: 12px; align-items: center; padding: 3px 18px; font-size: var(--fs, 16px); color: var(--ink); }
+.arena-show .as-plate b { font-weight: 400; color: var(--me); }
+.arena-show .as-steps { display: flex; gap: 3px; }
+.arena-show .as-steps i { width: 24px; height: 24px; border: 3px solid var(--ink); background: #e3e9f5; display: grid; place-items: center; font-style: normal; font-size: var(--fs, 16px); color: var(--ink); cursor: pointer; }
+.arena-show .as-steps i.done { background: var(--me-l); }
+.arena-show .as-steps i.now { width: 36px; height: 36px; margin-top: -6px; background: var(--gold); }
+.arena-show .as-bar { display: flex; align-items: center; gap: 6px; width: 330px; }
+.arena-show .as-bar .px-bar { flex: 1; height: 30px; }
+.arena-show .as-bar span { display: inline-flex; align-items: center; color: var(--ink); font-size: var(--fs, 16px); white-space: nowrap; }
+.arena-show .as-bar span img { margin: -12px 0; }
+
+/* 덱 프리셋, 전투 버튼, 상자 칸: 아래쪽 탭 바 높이 기준으로 쌓는다 */
+.deck-preview { top: auto !important; bottom: calc(var(--tabH) + 258px) !important; }
+.deck-preview .dp-title { color: var(--ink); }
+.deck-preview .dp-c { height: 78px !important; display: grid !important; place-items: end center !important; background: var(--paper) !important; }
+.deck-preview .dp-c img { margin: 0 !important; }
+.sortie { top: auto !important; bottom: calc(var(--tabH) + 180px) !important; left: 90px !important; right: 90px !important; height: 69px !important; color: var(--ink) !important; text-shadow: none !important; font-size: var(--fl, 32px) !important; }
+.shelf { position: absolute !important; left: 9px !important; right: 9px; top: auto !important; bottom: calc(var(--tabH) + 9px) !important; width: auto !important; height: 162px !important; background: none !important; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cslot { position: relative; display: flex; flex-direction: column; align-items: center; border: solid transparent; border-width: 9px; border-image: url("assets/px/ui/slot_c_locked.png") 4 fill / 12px / 0 stretch; cursor: pointer; color: #fff; text-shadow: 2px 2px 0 var(--ink); font-size: var(--fs, 16px); line-height: 1.15; text-align: center; overflow: hidden; }
+.cslot.unlocking { border-image-source: url("assets/px/ui/slot_c_unlock.png"); }
+.cslot.ready { border-image-source: url("assets/px/ui/slot_c_ready.png"); animation: hop 0.6s steps(2) infinite; }
+.cslot.empty { border-image-source: url("assets/px/ui/slot_c_empty.png"); cursor: default; color: #c6dcf5; text-shadow: none; justify-content: center; }
+.cslot .cs-head { min-height: 39px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+.cslot .cs-head b { font-weight: 400; color: var(--gold-l); }
+.cslot .cs-img { flex: 1; display: grid; place-items: center; }
+.cslot .cs-foot { white-space: nowrap; display: flex; align-items: center; gap: 2px; }
+.cslot .cs-foot .ci { margin: -12px 0; }
+.cslot.new { animation: hop 0.3s steps(2) 6; }
+
+/* 설정 창 */
+.settings h3 { margin: 0 0 9px; font-size: var(--fl, 32px); text-align: center; color: var(--ink); }
+.settings .set-row { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; font-size: var(--fs, 16px); color: var(--ink); }
+.settings .set-row span { flex: 1; }
+.settings .set-row .px-btn { padding: 0 6px; height: 48px; }
+
+/* ══ 글자 뒤 검은 배경 없애기: 밝은 바탕 + 남색 글자, 또는 그림 위 글자는 외곽선만 ══ */
+.barracks .sec-title small, .turn-badge, .hud .mode-badge, .co-hint, .float.skill, #toast, .cc-lv { background: var(--paper) !important; color: var(--ink) !important; border: 3px solid var(--ink); text-shadow: none !important; }
+.sheet-close, .co-skip { background: none !important; color: #fff !important; border: solid transparent !important; border-width: 9px 12px !important; border-image: url("assets/px/ui/btn_wood.png") 4 fill / 12px / 0 stretch !important; text-shadow: 2px 2px 0 var(--ink); }
+.tile .t-lv, .pcard .pc-lv, .unit .lv { background: none !important; color: #fff !important; text-shadow: -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink) !important; border: none !important; }
+.tile .t-prog { background: var(--paper-d) !important; }
+.tile .t-prog .t-cnt { color: var(--ink) !important; text-shadow: none !important; }
+.ds.q { background: var(--stone) !important; }
+.map-node .nm { background: var(--paper) !important; color: var(--ink) !important; }
+.barracks { top: 132px !important; }
+
+/* ══ 매칭: 로비와 같은 콜로세움 배경과 톤 ══ */
+.screen.matching { position: relative; height: 100%; background: #eadbb8 url("assets/px/bg_lobby.png") 0 0 / 480px 1119px no-repeat; }
+.mm-flags { display: none !important; }
+.mm-arena { position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.mm-arena .arena-img { width: 216px; }
+.mm-plate { padding: 3px 18px; font-size: var(--fs, 16px); color: var(--ink); }
+.mm-plate b { font-weight: 400; color: var(--me); }
+.mm-vs { position: absolute; left: 18px; right: 18px; top: 470px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+.mm-p { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 3px; color: var(--ink); font-size: var(--fs, 16px); min-width: 0; }
+.mm-p b { font-weight: 400; white-space: nowrap; overflow: hidden; max-width: 100%; }
+.mm-p.me b { color: var(--me); } .mm-p.opp b.mm-name { color: var(--enemy); }
+.mm-p span { display: inline-flex; align-items: center; white-space: nowrap; }
+.mm-p span img { margin: -12px 0; }
+.mm-face { width: 84px; height: 111px; border: 3px solid var(--ink); background: #cfdcfb; display: grid; place-items: end center; overflow: hidden; }
+.mm-p.opp .mm-face { background: #f8d2cf; }
+.mm-face.q { place-items: center; }
+.mm-face.q b { font-size: var(--fl, 32px); color: var(--enemy); animation: blinkImg 0.6s steps(2) infinite; }
+.mm-p.opp.found .mm-face.q b { animation: none; }
+.mm-vsic img { animation: blinkImg 0.4s steps(2) infinite; }
+.mm-text { position: absolute !important; left: 60px; right: 60px; top: 760px !important; text-align: center; color: var(--ink); }
+.matching #cancel { position: absolute; left: 150px !important; width: 180px !important; top: 850px !important; height: 57px; }
+
+/* 명부는 항상 4칸. 칸이 좁은 작은 창에서는 간격만 줄인다 */
+.barracks .roster .card-grid { grid-template-columns: repeat(4, 1fr) !important; }
+html.bigtext .barracks .roster .card-grid { column-gap: 9px !important; padding-left: 9px !important; padding-right: 9px !important; }
+html.bigtext .tile .t-prog { left: -6px !important; right: -6px !important; }
+.mm-vs { grid-template-columns: 1fr 96px 1fr !important; }
+.mm-vsic { width: 96px; height: 96px; display: grid; place-items: center; overflow: visible; }
+.mm-vsic img { display: block; }
+.mm-p { gap: 9px !important; padding: 9px 6px !important; }
+.mm-p span img { margin: -9px 0 !important; }
+.mm-p b { line-height: 1.2; }
+.mm-vs .mm-vsic { position: static !important; left: auto !important; top: auto !important; animation: none !important; }
+
+/* ══ 분배 화면 정돈: 여백과 거터 12px 통일, 위 카드 선택이 메인, 아래 덱 패널은 서브 ══ */
+.screen.game { padding: 9px 12px 12px !important; gap: 12px !important; }
+.contract { border-width: 18px 12px 12px !important; padding: 0 !important; }
+.contract .phase-title { margin: 0 0 9px !important; }
+.contract .pair { gap: 12px !important; }
+/* 카드 머리 줄: 역할 칩과 스킬 아이콘(20도트 x3 = 60px)을 카드 안쪽에 */
+.card { border-width: 12px !important; padding: 0 !important; }
+.card .chead { height: 60px !important; margin: 0 0 6px !important; padding: 0 !important; align-items: center; }
+.card .role-chip { position: static !important; }
+.card .sk { position: static !important; width: 60px !important; height: 60px !important; flex: none; }
+.card .sk img { width: 60px !important; height: 60px !important; }
+.card .art { height: 162px !important; }
+.card .name { margin-top: 6px !important; }
+/* 아래 덱 패널: 작은 아이콘(18x24 도트 x3 = 54x72) */
+.dlists { gap: 12px !important; margin-top: 6px; }
+.dpanel { padding: 6px 12px 12px !important; gap: 9px !important; }
+.dpanel .dp-head { height: auto !important; margin-bottom: 0; }
+.drow { grid-template-columns: repeat(4, 1fr) !important; gap: 12px !important; justify-content: stretch !important; }
+.ds { width: auto !important; height: 78px !important; place-items: end center !important; }
+.ds img { width: 54px !important; height: 72px !important; }
+.ds.q { background: #c9cfdf !important; place-items: center !important; }
+.ds.q b { font-size: var(--fl, 32px); color: var(--ink) !important; text-shadow: none !important; }
+.ds.q.recv b { color: var(--good) !important; } .ds.q.opp b { color: var(--enemy) !important; }
+.hud .who { gap: 3px; }
+.hud .who .tr img { margin: -12px -3px -12px -9px !important; }
+.hud .who .tr { line-height: 1.2; height: calc(var(--fs, 16px) * 1.2); }
+.hud .mode-badge img { margin: -12px -3px -12px -9px !important; }
+.hud .who { flex-direction: row !important; align-items: center; gap: 9px !important; }
+.hud .hs.opp .who { flex-direction: row-reverse !important; }
+.hud .who .tr { height: auto !important; }
+.hud .who .tr img { margin: -15px -3px -15px -6px !important; }
+.hud .me, .hud .opp, .hud .hs, .hud .who { overflow: visible !important; }
+
+/* 로비 상단: 설정은 오른쪽 맨 위, 닉네임은 이름판 위 */
+.top2 .cur-row { align-items: center; gap: 24px !important; }
+.top2 .cur-row .gear { margin-left: -6px; }
+.top2 .prof-row { gap: 12px !important; }
+.top2 .who { flex: 1; height: 45px; display: flex !important; align-items: center; padding: 0 9px !important; border-width: 9px !important; box-sizing: border-box; }
+.top2 .who b { overflow: hidden; text-overflow: ellipsis; }
+.top2 .tbar { flex: none; }
+
+/* ══ 정렬 맞추기 ══
+   기준: 화면 좌우 여백 12px, 요소 사이 간격 12px, 상단 두 줄은 높이 54px 로 같다. 아이콘은 틀 밖으로 튀지 않는다. */
+.top2 { left: 12px !important; right: 12px !important; top: 9px !important; gap: 9px !important; }
+.top2 .cur-row { display: grid !important; grid-template-columns: 1fr 1fr 54px; gap: 12px !important; align-items: center; }
+.top2 .prof-row { display: grid !important; grid-template-columns: 66px 1fr 150px; gap: 12px !important; align-items: center; height: 66px !important; }
+.top2 .cbar, .top2 .tbar, .top2 .who { position: relative; height: 54px !important; width: auto !important; min-width: 0 !important; margin: 0 !important; box-sizing: border-box; border: solid transparent !important; border-width: 3px !important; border-image: url("assets/px/ui/panel_parchment.png") 4 fill / 12px / 0 stretch !important; }
+.top2 .cbar { display: flex !important; align-items: center; justify-content: flex-end; padding: 0 48px 0 51px !important; }
+.top2 .tbar { display: flex !important; align-items: center; justify-content: flex-end; padding: 0 12px 0 51px !important; }
+.top2 .cbar .ci, .top2 .tbar .ci { position: absolute !important; left: 3px !important; top: 0 !important; margin: 0 !important; }
+.top2 .cbar .plus { position: absolute !important; right: 3px !important; top: 3px !important; margin: 0 !important; width: 42px; height: 42px; }
+.top2 .who { display: flex !important; align-items: center; padding: 0 12px !important; }
+.top2 .gear { width: 54px !important; height: 54px !important; margin: 0 !important; border-width: 3px !important; box-sizing: border-box; }
+.top2 .gear img { display: block; }
+.top2 .av { width: 66px !important; height: 66px !important; }
+.top2 .av .ring { left: -6px !important; top: -6px !important; }
+
+/* 아레나 묶음: 단계 칸과 진행 바 폭을 같게, 가운데 정렬 */
+.arena-show .as-steps { width: 330px; justify-content: space-between; align-items: center; height: 36px; }
+.arena-show .as-steps i { flex: none; }
+.arena-show .as-steps i.now { margin-top: 0 !important; }
+.arena-show .as-bar { width: 330px !important; position: relative; }
+.arena-show .as-bar .px-bar { flex: 1; }
+.arena-show .as-bar span { position: absolute; inset: 0; justify-content: center; color: #fff !important; text-shadow: -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink); pointer-events: none; }
+.arena-show .as-bar span img { display: none; }
+
+/* 로비 아래쪽 블록도 같은 좌우 여백 */
+.deck-preview, .shelf { left: 12px !important; right: 12px !important; }
+.shelf { gap: 12px !important; }
+
+/* 전투 점수판: 아이콘과 숫자 사이 간격, 모드 표시 아이콘이 틀 밖으로 나가지 않게 */
+.hud .who .tr { gap: 3px; }
+.hud .who .tr img { margin: -12px 0 !important; }
+.hud .mode-badge { padding: 0 9px 0 3px !important; gap: 3px !important; height: calc(var(--fs, 16px) * 1.2 + 6px); }
+.hud .mode-badge img { margin: -15px 0 !important; }
+.hud-mid { gap: 9px !important; }
+/* 단계 칸 제거 후: 진행 바 숫자는 바 오른쪽 밝은 곳에 남색으로 */
+.arena-show .as-bar span { position: static !important; inset: auto !important; color: var(--ink) !important; text-shadow: none !important; }
+.arena-show .as-bar span img { display: inline-block !important; margin: -12px 0 !important; }
+.arena-show { bottom: calc(var(--tabH) + 420px) !important; }
+.arena-show { justify-content: flex-end !important; bottom: calc(var(--tabH) + 432px) !important; }
+
+/* 영웅 그림 40x54 통일: 칸 크기는 그대로, 그림은 실제 화면 픽셀 정수배로 맞춰진다 */
+.tile .t-art img, .deck-grid .tile .t-art img { width: 80px !important; height: auto !important; }
+.tile .t-art { place-items: end center !important; }
+.deck-preview .dp-c { place-items: start center !important; overflow: hidden; }
+.deck-preview .dp-c img { width: 54px !important; height: auto !important; }
+.ds img { width: 54px !important; height: auto !important; }
+.ds { overflow: hidden; place-items: start center !important; }
+.top2 .av .face img, .mm-face img { width: 80px !important; height: auto !important; margin: 0 !important; }
+.top2 .av .face { place-items: start center !important; }
+.mm-face { place-items: end center !important; }
+
+/* ══ 영웅 그림은 자르지 않는다 ══
+   40x54 도트 그림은 가장 작은 창(실제 화면 1px = 도트 1개)에서 프레임 60x81px 이 된다.
+   그림을 담는 칸은 모두 그보다 크게 잡고, 넘침 숨김(잘림)을 쓰지 않는다. */
+.tile .t-art, .dp-c, .ds, .mm-face, .pcard .pc-art, .sc-art, .cc-art, .cd-art, .top2 .av .face { overflow: visible !important; }
+/* 병영 칸: 그림 80x108 까지 들어가도록 */
+.tile, .deck-grid .tile { height: 132px !important; }
+.tile .t-art img, .deck-grid .tile .t-art img { width: 80px !important; }
+/* 로비 초상화: 링 대신 세로 액자 */
+.top2 .prof-row { grid-template-columns: 69px 1fr 150px !important; height: 90px !important; }
+.top2 .av { width: 69px !important; height: 90px !important; border: 3px solid var(--ink); background: #cfdcfb; box-sizing: border-box; }
+.top2 .av .face { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; display: grid !important; place-items: end center !important; background: none !important; }
+.top2 .av .face img { width: 54px !important; }
+.barracks { top: 168px !important; }
+/* 로비 덱 미리보기: 4장씩 2줄 */
+.deck-preview .dp-row { grid-template-columns: repeat(4, 1fr) !important; gap: 9px !important; }
+.deck-preview .dp-c { height: 87px !important; place-items: end center !important; }
+.deck-preview .dp-c img { width: 54px !important; }
+.arena-show { top: 168px !important; }
+/* 분배 아래 덱 칸 */
+.ds { height: 87px !important; place-items: end center !important; }
+.ds img { width: 54px !important; }
+/* 배치 대기석 카드 */
+.pcard, .bench .pcard { width: 72px !important; height: 99px !important; }
+.pcard .pc-art img { width: 54px !important; height: auto !important; }
+.sc-art img { width: 80px !important; height: auto !important; }
+.guide-av { display: none !important; }
+.arena-show { bottom: calc(var(--tabH) + 528px) !important; gap: 6px !important; }
+
+/* ══ 최소 여백과 거터: 화면 좌우 12px, 패널 안쪽 12px, 칸 사이 9~12px ══ */
+.barracks { left: 12px !important; right: 12px !important; }
+.hud { margin: 0 !important; }
+/* 병영 명부 칸: 안쪽 폭이 그림(최대 80px)보다 넓도록 거터 9px */
+.barracks .roster .card-grid, html.bigtext .barracks .roster .card-grid { column-gap: 9px !important; padding-left: 9px !important; padding-right: 9px !important; }
+.barracks .deck-grid { gap: 9px !important; }
+.tile .t-art { display: grid !important; justify-items: center !important; }
+
+/* 로비 덱 1차, 2차, 3차 전환 버튼 */
+.deck-preview .dp-top { gap: 9px !important; margin-bottom: 6px !important; }
+.deck-preview .dp-pick { display: flex !important; gap: 6px !important; flex: 1; }
+.deck-preview .dp-pick button { flex: 1; height: 42px; padding: 0 !important; font-family: var(--px); font-size: var(--fs, 16px); color: var(--ink); background: none !important; border: solid transparent !important; border-width: 6px 9px !important; border-image: url("assets/px/ui/btn_wood.png") 4 fill / 12px / 0 stretch !important; cursor: pointer; }
+.deck-preview .dp-pick button.on { border-image-source: url("assets/px/ui/btn_gold.png") !important; }
+.deck-preview .dp-edit { height: 42px; padding: 0 12px !important; }
+.deck-preview .dp-note { font-size: var(--fs, 16px); color: var(--ink); margin: 0 0 6px 3px; }
+.arena-show { bottom: calc(var(--tabH) + 564px) !important; }
+.barracks .roster .card-grid, html.bigtext .barracks .roster .card-grid { padding-left: 6px !important; padding-right: 6px !important; }
+
+/* 상자 칸: 글자와 그림이 칸 안에 들어가도록 (위 시간 한 줄, 가운데 상자 64px, 아래 종류) */
+.cslot { justify-content: space-between; padding: 0 !important; }
+.cslot .cs-head { min-height: 0 !important; height: calc(var(--fs, 16px) * 1.2); }
+.cslot .cs-img { flex: 1; min-height: 0; }
+.cslot .cs-img img { width: 64px !important; height: auto !important; }
+.cslot .cs-foot { height: calc(var(--fs, 16px) * 1.2); max-width: 100%; overflow: visible; }
+.cslot .cs-foot .ci { width: 32px !important; height: auto !important; margin: -6px 0 !important; }
+.cslot.empty .cs-head { height: auto; }
+
+/* 상자 열기: 골드 보상도 카드처럼 금색 카드 프레임 패널 안에 */
+.co-gold { box-sizing: border-box; width: 186px; padding: 12px 9px !important; gap: 6px !important; background: none !important; border: solid transparent; border-width: 12px; border-image: url("assets/px/ui/card_gold.png") 4 fill / 12px / 0 stretch; }
+.co-gold img.big { width: 96px !important; height: auto !important; }
+.co-gold .co-amt { color: var(--ink) !important; font-size: var(--fl, 32px) !important; text-shadow: none !important; line-height: 1.1; }
+.co-gold .co-name { color: var(--ink) !important; font-size: var(--fs, 16px) !important; text-shadow: none !important; background: none !important; }
+
+/* ── 신규 영웅 해금, 2차 3차 부대 잠금 ── */
+.tile.locked-hero .t-art img { filter: grayscale(1) brightness(0.55) !important; }
+.tile .t-lock { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 3; line-height: 0; }
+.dp-pick button.locked, .deck-tabs .dtab.locked { filter: grayscale(0.8) brightness(0.85); display: inline-flex; align-items: center; justify-content: center; gap: 0; }
+.dp-pick button .lk, .deck-tabs .dtab .lk { width: 32px !important; margin: -12px -3px -12px -9px; }
+/* 전투 스프라이트 54x54 도트: 화면 픽셀 정수배로 (480 기준 2배 = 108px) */
+.unit .spr { width: 108px !important; height: 108px !important; }
+
+/* 전투, 배치: 보드를 48px 내려 점수판 아래 상대 관중석과 깃발이 보이게 */
+.screen.battle .arena, .screen.place .arena { margin-top: 48px !important; }
+/* 빨리 보기, 결과 보기: 아이콘 버튼 */
+.actions .ibtn { display: grid; place-items: center; height: 60px; padding: 0 !important; }
+.actions .ibtn img { width: 48px; }
+.actions .ibtn.on { border-image-source: url("assets/px/ui/btn_gold.png") !important; }
+
+/* ══ 글꼴 통일: Noto Sans KR (모든 글자) ══ */
+:root { --px: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+html, body, button, input, select, textarea, *, *::before, *::after { font-family: var(--px) !important; }
+body, button, input { -webkit-font-smoothing: antialiased !important; font-smooth: auto !important; letter-spacing: -0.01em; font-weight: 500; }
+b, strong, h1, h2, h3, .timer, .result-big, .sortie, .co-amt, .sum-gold, .px-btn.red, .px-btn.gold { font-weight: 700 !important; }
+.dp-pick button .lk, .deck-tabs .dtab .lk { width: 32px !important; margin: -12px 3px -12px -6px !important; }
+
+/* ══ 도트 유지: 크기를 바꾸는(scale) 애니메이션은 도트를 소수 배율로 만든다. 위치 이동과 투명도만 쓴다 ══ */
+@keyframes breathe { 50% { transform: translateY(3px); } }
+@keyframes breathe-flip { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateY(3px); } }
+@keyframes lunge { 35% { transform: translate(var(--lx), var(--ly)); } }
+@keyframes castPop { 30% { transform: translateY(-6px); } }
+@keyframes spawn { from { transform: translateY(-12px); opacity: 0; } }
+@keyframes drop { from { transform: translateY(-120%); opacity: 0; } 60% { opacity: 1; } }
+@keyframes floatUp { from { transform: translate(-50%, 0); opacity: 1; } 20% { transform: translate(-50%, -9px); } to { transform: translate(-50%, -36px); opacity: 0; } }
+@keyframes critUp { from { transform: translate(-50%, 0); opacity: 1; } 25% { transform: translate(-50%, -12px); } to { transform: translate(-50%, -42px); opacity: 0; } }
+@keyframes fxPop { from { transform: rotate(var(--rot)); opacity: 0.2; } 25% { opacity: 1; } to { transform: rotate(var(--rot)); opacity: 0; } }
+@keyframes fxRing { from { opacity: 1; } 70% { opacity: 0.8; } to { opacity: 0; } }
+@keyframes fxRise { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-60%); opacity: 0; } }
+@keyframes fxStreak { from { transform: rotate(var(--rot)); opacity: 1; } to { transform: rotate(var(--rot)); opacity: 0; } }
+@keyframes fxSlash { from { transform: rotate(-35deg); opacity: 0; } 30% { opacity: 1; } to { transform: rotate(15deg); opacity: 0; } }
+@keyframes fxLinger { from { opacity: 0; } 12% { opacity: 0.85; } 85% { opacity: 0.85; } to { opacity: 0; } }
+@keyframes bannerIn { from { transform: translateY(-24px); opacity: 0; } }
+@keyframes itemIn { from { transform: translateY(80%); opacity: 0; } }
+@keyframes chestLand { from { transform: translateY(-140%); opacity: 0; } }
+@keyframes chestShake { 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(4deg); } }
+@keyframes lvBurst { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+/* 떠오르는 스킬 아이콘: 20도트를 정수배로 */
+.float.skill img { width: 40px !important; height: 40px !important; border-radius: 0 !important; }
+/* 유닛 발밑 그림자: 흐린 원 대신 단색 */
+.unit::before, .unit .shadow { background: rgba(27, 35, 64, 0.22) !important; filter: none !important; }
+
+/* ══ 잠금 표시: 하단 상점 탭처럼 흐리게만, 자물쇠는 오른쪽 위 작은 배지 ══ */
+.dp-pick button.locked, .deck-tabs .dtab.locked { filter: grayscale(0.6) !important; opacity: 0.6; position: relative; overflow: visible; }
+.dp-pick button .lk, .deck-tabs .dtab .lk { position: absolute !important; right: -9px; top: -15px; width: 32px !important; margin: 0 !important; z-index: 2; }
+.tile.locked-hero { opacity: 0.6; }
+.tile.locked-hero .t-art img { filter: grayscale(1) !important; }
+.tile .t-lock { left: auto !important; right: -12px; top: -12px !important; transform: none !important; }
+.tile .t-lock img { width: 32px !important; }
+@keyframes die {
+  30% { transform: translateY(-8%) rotate(-6deg); filter: brightness(2); }
+  100% { transform: translateY(10%) rotate(-80deg); opacity: 0; filter: grayscale(1) brightness(0.6); }
+}
+/* 도트 그림은 회전하지 않는다: 쓰러짐은 아래로 가라앉으며 사라지고, 비틀거림은 좌우 흔들림 */
+@keyframes die {
+  30% { transform: translateY(-6px); filter: brightness(2); }
+  100% { transform: translateY(12px); opacity: 0; filter: grayscale(1) brightness(0.6); }
+}
+@keyframes stagger { 50% { transform: translateX(-6px); } }
+.px-bar i { background: var(--gold) !important; }
+
+/* ══ 2차, 3차 부대: 해금 전에는 버튼 모양만 실루엣으로 남기고 누를 수 없다. 해금되면 원래 버튼 ══ */
+.dp-pick button.locked, .deck-tabs .dtab.locked { filter: brightness(0) !important; opacity: 0.18 !important; pointer-events: none; cursor: default; }
+.dp-pick button .lk, .deck-tabs .dtab .lk { display: none !important; }
+
+/* 배치 도구 2개: 자동 배치 + 준비 (대기석 없음) */
+.bench { display: none !important; }
+.actions.tools.two { display: grid !important; grid-template-columns: 1fr 2fr; gap: 12px !important; }
+.actions.tools.two .tool { width: auto !important; height: 66px !important; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs, 16px); color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.actions.tools.two .tool span { display: inline !important; }
+.actions.tools.two .tool img { width: 48px; }
+.actions.tools.two .ready-btn { height: 66px !important; font-size: var(--fl, 32px) !important; }
+/* 2차, 3차 부대 잠김: 실루엣 대신 연하게, 누르면 안내 */
+.dp-pick button.locked, .deck-tabs .dtab.locked { filter: none !important; opacity: 0.45 !important; pointer-events: auto !important; cursor: pointer; }
+.deck-order { display: none !important; }
+
+/* ══ 병영 카드: 레벨 자리 없이 여백을 줄여 그림이 카드를 채운다. 레벨은 그림 위에 살짝 투명하게 ══ */
+.tile, .deck-grid .tile { height: auto !important; border-width: 6px !important; padding: 0 !important; }
+.tile .t-art { position: relative !important; inset: auto !important; display: grid !important; place-items: end center !important; }
+.tile .t-art img, .deck-grid .tile .t-art img { width: 80px !important; display: block; }
+.tile .t-lv { left: 0 !important; right: auto !important; top: auto !important; bottom: 0 !important; transform: none !important; border: none !important;
+  background: none !important; padding: 0 3px !important; opacity: 0.8; color: #fff !important; font-weight: 700 !important; line-height: 1.1;
+  text-shadow: -2px 0 0 var(--ink), 2px 0 0 var(--ink), 0 -2px 0 var(--ink), 0 2px 0 var(--ink) !important; }
+.tile .t-prog { bottom: calc(-6px - var(--fs, 16px) - 12px) !important; }
+
+/* ══ 정렬 맞추기 2 ══ */
+/* 카드 개수 바: 다른 CSS 의 고정 폭(170px)을 풀어 카드 바깥선과 같은 폭으로 */
+.tile .t-prog { width: auto !important; left: -6px !important; right: -6px !important; border-radius: 0 !important; }
+/* 매칭: 나와 상대 카드 줄도 좌우 12px */
+.mm-vs { left: 12px !important; right: 12px !important; }
+/* 로비 탭 아이콘(18x24 도트): 다른 탭 아이콘과 같은 높이 48px (도트 2배) */
+.tabbar button .ti img[src*="ic_tab_lobby"] { width: 36px !important; height: 48px !important; margin: 0 auto; }
+
+/* ── 상점 탭 ── */
+.shop { position: absolute; left: 12px; right: 12px; top: 168px; bottom: calc(var(--fs) * 1.2 + 66px); display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; font-family: var(--px); font-size: var(--fs); color: var(--ink); }
+.shop::-webkit-scrollbar { display: none; }
+.shop-sec { flex: none; display: flex; flex-direction: column; gap: 12px; padding: 0; }
+.shop-sec .sec-title { display: flex; align-items: center; gap: 6px; font-size: var(--fs); color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.shop-sec .sec-title.dark { color: var(--ink); text-shadow: none; }
+.shop-sec .sec-title small { margin-left: auto; padding: 0 6px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); font-size: var(--fs); text-shadow: none; white-space: nowrap; }
+.shop .deal-grid, .shop .buy-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.shop .deal { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 3px 0; border: 12px solid transparent; border-image: url("assets/px/ui/card_stone.png") 4 fill / 12px / 0 stretch; cursor: pointer; }
+.shop .deal.r-rare { border-image-source: url("assets/px/ui/card_sky.png"); }
+.shop .deal.r-epic { border-image-source: url("assets/px/ui/card_violet.png"); }
+.shop .deal.r-legend { border-image-source: url("assets/px/ui/card_gold.png"); }
+.shop .d-art { display: grid; place-items: center; width: 100%; height: 108px; }
+.shop .d-art img { display: block; width: 80px; height: 108px; object-fit: contain; image-rendering: pixelated; }
+.shop .d-name, .shop .b-name { width: 100%; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+.shop .d-count { color: var(--ink); line-height: 1.25; }
+.shop .d-price, .shop .b-price { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 48px; margin-top: auto; padding: 0; font-family: var(--px); font-size: var(--fs); white-space: nowrap; }
+.shop .d-price img, .shop .b-price img { flex: none; width: 32px; height: 28px; object-fit: contain; image-rendering: pixelated; }
+.shop .deal.sold, .shop .buy.locked { opacity: 0.5; }
+.shop .deal.poor .d-price { color: var(--enemy); }
+.shop .buy { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; cursor: pointer; }
+.shop .buy.locked { cursor: default; }
+.shop .b-img { display: grid; place-items: center; width: 100%; height: 84px; }
+.shop .b-img img { display: block; width: 64px; height: auto; object-fit: contain; image-rendering: pixelated; }
+.shop .buy.chest .b-img img { width: 96px; }
+.buy-confirm, .buy-done { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--px); font-size: var(--fs); color: var(--ink); }
+.buy-confirm h3, .buy-done h3 { margin: 0; font-size: var(--fl); }
+.buy-confirm .bc-img { display: grid; place-items: center; }
+.buy-confirm .bc-img img { display: block; width: 96px; height: auto; object-fit: contain; image-rendering: pixelated; }
+.buy-confirm button.primary { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 57px; font-family: var(--px); font-size: var(--fs); }
+.buy-done .bd-art { position: relative; border: 12px solid transparent; border-image: url("assets/px/ui/card_stone.png") 4 fill / 12px / 0 stretch; }
+.buy-done.r-rare .bd-art { border-image-source: url("assets/px/ui/card_sky.png"); }
+.buy-done.r-epic .bd-art { border-image-source: url("assets/px/ui/card_violet.png"); }
+.buy-done.r-legend .bd-art { border-image-source: url("assets/px/ui/card_gold.png"); }
+.buy-done .bd-art img { display: block; width: 120px; height: 162px; object-fit: contain; image-rendering: pixelated; }
+.buy-done .t-prog { width: 100%; height: calc(var(--fs) + 12px); border: 3px solid var(--ink) !important; background: var(--ink) !important; }
+.buy-done .t-prog i { background: var(--me) !important; }
+.buy-done .t-prog.full i { background: var(--good) !important; }
+.buy-done .t-prog span { display: grid; place-items: center; font-size: var(--fs); line-height: 1; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.buy-done .cc-up { font-size: var(--fs); color: var(--good); animation: none; }
+.buy-done .cc-new { font-size: var(--fs); }
+.tile .t-deck { position: absolute; top: -3px; left: -3px; z-index: 3; min-width: 24px; padding: 0 3px; border: 3px solid var(--ink); background: var(--me); color: #fff; font-family: var(--px); font-size: var(--fs); line-height: 1; text-align: center; }
+/* 로비 초상화: 동그란 전용 그림(32도트, 둥근 테두리 포함)을 3배로. 누르면 초상화 고르기 */
+.top2 .prof-row { grid-template-columns: 96px 1fr 150px !important; height: 96px !important; align-items: center; }
+.top2 .av { width: 96px !important; height: 96px !important; padding: 0; border: none !important; background: none !important; cursor: pointer; display: grid; place-items: center; }
+.top2 .av img { width: 96px !important; }
+.top2 .av:active img { transform: translateY(3px); }
+/* 초상화 고르기 창: 4열, 보유 영웅 먼저, 없는 영웅은 회색과 자물쇠 */
+.avatar-picker h3 { margin: 0 0 12px; }
+.av-grid { display: grid; grid-template-columns: repeat(4, 84px); gap: 12px; justify-content: center; }
+.av-pick { position: relative; display: grid; justify-items: center; gap: 3px; padding: 0; border: none; background: none; font-family: var(--px); font-size: var(--fs, 16px); color: var(--ink); cursor: pointer; }
+.av-pick img.avatar-img { width: 64px !important; }
+.av-pick .av-cur { position: absolute; right: -3px; top: -3px; width: 48px; height: 39px; display: grid; place-items: center; }
+.av-pick .av-cur img { width: 48px !important; }
+.av-pick span { white-space: nowrap; line-height: 1; }
+.av-pick.cur span { color: var(--good, #1fa463); }
+.av-pick.locked { cursor: default; }
+.av-pick.locked img.avatar-img { filter: grayscale(1) brightness(0.75); }
+.av-pick .av-lock { position: absolute; left: 30px; top: 20px; width: 24px; height: 24px; display: grid; place-items: center; }
+.av-pick .av-lock img { width: 24px !important; }

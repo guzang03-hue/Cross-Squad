@@ -1,0 +1,16 @@
+# 깃허브에는 프로토타입 전체와 기획서 자료 zip만 올림
+/*
+!/.gitignore
+!/README.md
+!/prototype/
+!/교차드래프트_기획서자료_v0.9.zip
+
+# 파이썬, 브라우저 테스트 도구 설치 파일과 캐시 (다른 컴퓨터에서 다시 설치)
+.work/
+.flat_python/
+_pillow/
+/prototype/.ui-qa/cache/
+/prototype/.ui-qa/deps/
+/prototype/.ui-qa/runtime-deps/
+__pycache__/
+*.log

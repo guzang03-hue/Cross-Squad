@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1426" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>크로스 스쿼드</title>
+  <!-- 글꼴: Noto Sans KR 하나로 통일 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="outgame.css" />
+  <link rel="stylesheet" href="pixel.css?v=7" />
+  <link rel="stylesheet" href="thin.css?v=56" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    // 세로형 9:21 화면 (480 × 1120) 고정. 창 크기에 맞춰 통째로 축소해서 보여 준다.
+    (function () {
+      // 도트 하나(프레임 3px)가 실제 화면 픽셀 정수배가 되도록 배율을 끊는다. 소수 배율이면 도트와 글꼴이 깨진다.
+      // 네오둥근모는 16px 격자 글꼴이라 실제 화면에서 16의 배수 픽셀이 되도록 글자 크기를 정한다.
+      function fit() {
+        var dpr = window.devicePixelRatio || 1;
+        var W = window.innerWidth, H = window.innerHeight;
+        var want = Math.min(W / 480, H / 1120);
+        var d = Math.max(1, Math.floor(3 * want * dpr + 1e-6));
+        var s = d / (3 * dpr);
+        var k = s * dpr;
+        var fs = 16 * Math.max(1, Math.round(18 * k / 16)) / k;
+        var fl = 16 * Math.max(1, Math.round(28 * k / 16)) / k;
+        var r = document.documentElement.style;
+        r.setProperty('--s', s);
+        window.__pxk = k; // 프레임 1px 이 실제 화면 몇 픽셀인지 (이미지 배율 맞춤에 씀)
+        r.setProperty('--fs', fs + 'px');
+        r.setProperty('--fl', fl + 'px');
+        // 글자가 커진 화면(작은 창)에서는 칸 수를 줄여 글자가 그림을 가리지 않게 한다
+        document.documentElement.classList.toggle('bigtext', fs > 16);
+        r.setProperty('--ox', Math.round((W - 480 * s) / 2 * dpr) / dpr + 'px');
+        r.setProperty('--oy', Math.round((H - 1120 * s) / 2 * dpr) / dpr + 'px');
+      }
+      window.addEventListener('resize', fit);
+      fit();
+    })();
+  </script>
+  <div id="toast"></div>
+
+  <!-- 서버 측 (실시간 확장 시 Cloud Functions 로 이동) -->
+  <script src="js/rng.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/outgame.js"></script>
+  <script src="js/outgame_api.js"></script>
+  <!-- 통신 계층 (LocalTransport → FirebaseTransport 로 교체 예정) -->
+  <script src="js/transport.js"></script>
+  <!-- 클라이언트 (임시 AI 도 같은 방식의 클라이언트) -->
+  <script src="js/bot.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>

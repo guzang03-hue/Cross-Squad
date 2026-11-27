@@ -1,0 +1,67 @@
+{
+  "tool": "built-in image_gen",
+  "style": "Chibi 2.5 heads tall. Preserve the exact original character identity, silhouette, signature colors, weapons and hairstyle, simplifying the existing original design only. Thick uniform navy #1b2340 outlines approximately 2.5% of the character short dimension. Flat cel coloring: each color has ONE base plane and at most ONE shadow plane. NO gradients, metallic shine, reflected light, glow, texture or noise. Highlights at most 1-2 tiny white dots. Drastically reduce armor plates, motifs, belt ornaments and hair strands into big simple shapes. UI palette: royal blue #2f5bea, crimson #e0413b, gold #f5b324, emerald #1fa463, cream #fff3dc, navy #1b2340, skin #ffd9b8, brown #8a5a3b, purple #8e44d6 only for originally purple characters such as rogue, mage, poisoner. Map each original main color to the nearest listed palette color. Transparent background; only if impossible perfectly uniform magenta #FF00FF. No floor shadows, text, borders or frames.",
+  "portraits": {
+    "prompt": "Use case: style-transfer. Redraw the supplied reference contact sheet into ONE flat character portrait sprite sheet, square 2048x2048, exact 4 columns x 4 rows. The reference is a lossless contact sheet of the 16 original assets/units/<id>.png portraits. Preserve order row-major: knight, shield, spear, rogue / archer, mage, nun, dragoon / giant, xbow, druid, berserker / paladin, poisoner, frost, executioner. Each cell contains exactly one FRONT-facing full-body character, entire weapons and silhouette within the cell with generous empty separation. All 16 must remain recognizable. Chibi 2.5 heads tall. Preserve the exact original character identity, silhouette, signature colors, weapons and hairstyle, simplifying the existing original design only. Thick uniform navy #1b2340 outlines approximately 2.5% of the character short dimension. Flat cel coloring: each color has ONE base plane and at most ONE shadow plane. NO gradients, metallic shine, reflected light, glow, texture or noise. Highlights at most 1-2 tiny white dots. Drastically reduce armor plates, motifs, belt ornaments and hair strands into big simple shapes. UI palette: royal blue #2f5bea, crimson #e0413b, gold #f5b324, emerald #1fa463, cream #fff3dc, navy #1b2340, skin #ffd9b8, brown #8a5a3b, purple #8e44d6 only for originally purple characters such as rogue, mage, poisoner. Map each original main color to the nearest listed palette color. Transparent background; only if impossible perfectly uniform magenta #FF00FF. No floor shadows, text, borders or frames.",
+    "reference": "flat_portraits_reference.png",
+    "output": "flat_portraits.png",
+    "order": [
+      "knight",
+      "shield",
+      "spear",
+      "rogue",
+      "archer",
+      "mage",
+      "nun",
+      "dragoon",
+      "giant",
+      "xbow",
+      "druid",
+      "berserker",
+      "paladin",
+      "poisoner",
+      "frost",
+      "executioner"
+    ]
+  },
+  "sprites": {
+    "knight_shield": {
+      "prompt": "Use case: style-transfer. ONE sprite sheet for knight and shield from the supplied flat portrait reference. Exact 6 columns x 2 rows, wide 3:1 canvas, 1536x512 or larger. Columns left to right: knight FRONT facing viewer, knight BACK facing away, knight SIDE facing RIGHT, shield FRONT, shield BACK, shield SIDE facing RIGHT. Row 1 idle ready; row 2 clear mid-attack: knight swings sword, shield thrusts/bashes large shield. Exactly 12 full-body sprites. Same character scale and 2.5-head proportions across views and poses. Every entire weapon and figure contained in its own equal cell with empty margins. Back views must show back of helmet, plume, cape, no face. Right side views must face right. Slight top-down three-quarter game camera approximately 45 degrees. Reference left character knight has green plume/cape, blond hair, sword and green gold shield; reference right character shield has blue plume/cape, blond hair and large blue gold shield. Chibi 2.5 heads tall. Preserve the exact original character identity, silhouette, signature colors, weapons and hairstyle, simplifying the existing original design only. Thick uniform navy #1b2340 outlines approximately 2.5% of the character short dimension. Flat cel coloring: each color has ONE base plane and at most ONE shadow plane. NO gradients, metallic shine, reflected light, glow, texture or noise. Highlights at most 1-2 tiny white dots. Drastically reduce armor plates, motifs, belt ornaments and hair strands into big simple shapes. UI palette: royal blue #2f5bea, crimson #e0413b, gold #f5b324, emerald #1fa463, cream #fff3dc, navy #1b2340, skin #ffd9b8, brown #8a5a3b, purple #8e44d6 only for originally purple characters such as rogue, mage, poisoner. Map each original main color to the nearest listed palette color. Transparent background; only if impossible perfectly uniform magenta #FF00FF. No floor shadows, text, borders or frames.",
+      "reference": "flat_knight_shield_reference.png",
+      "output": "flat_sprites_knight_shield.png"
+    }
+  },
+  "remaining_pairs": [
+    [
+      "spear",
+      "rogue"
+    ],
+    [
+      "archer",
+      "mage"
+    ],
+    [
+      "nun",
+      "dragoon"
+    ],
+    [
+      "giant",
+      "xbow"
+    ],
+    [
+      "druid",
+      "berserker"
+    ],
+    [
+      "paladin",
+      "poisoner"
+    ],
+    [
+      "frost",
+      "executioner"
+    ]
+  ],
+  "reusable_sprite_prompt": "Use case: style-transfer. Generate ONE 6-column 2-row 3:1 sprite sheet using flat portraits of {A} and {B}. Columns: {A} front, back, right-facing side; {B} front, back, right-facing side. Row 1 idle, row 2 attack using each original weapon. 45-degree top-down three-quarter camera. Equal scale, entire figures/weapons inside cells, generous empty margins. Chibi 2.5 heads tall. Preserve the exact original character identity, silhouette, signature colors, weapons and hairstyle, simplifying the existing original design only. Thick uniform navy #1b2340 outlines approximately 2.5% of the character short dimension. Flat cel coloring: each color has ONE base plane and at most ONE shadow plane. NO gradients, metallic shine, reflected light, glow, texture or noise. Highlights at most 1-2 tiny white dots. Drastically reduce armor plates, motifs, belt ornaments and hair strands into big simple shapes. UI palette: royal blue #2f5bea, crimson #e0413b, gold #f5b324, emerald #1fa463, cream #fff3dc, navy #1b2340, skin #ffd9b8, brown #8a5a3b, purple #8e44d6 only for originally purple characters such as rogue, mage, poisoner. Map each original main color to the nearest listed palette color. Transparent background; only if impossible perfectly uniform magenta #FF00FF. No floor shadows, text, borders or frames.",
+  "postprocess": "PIL slicing, component cleanup, nearest base/shadow palette without dithering, original portrait canvas and alpha bounds, pair maximum height 200 and baseline exclusive y=233 measured from originals; horizontal center 128. See slice_flat_pilot.py.",
+  "generated_sheets_only": 2
+}

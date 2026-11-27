@@ -1,0 +1,454 @@
+/* ═════════ 선명한 판타지 팔레트 ═════════
+   style.css, outgame.css 위에 덮어쓰는 개편 테마. 리소스는 assets/ui2 (Codex 생성).
+   로열 블루(나), 크림슨(상대), 금색(보상), 에메랄드(회복)와 남색 외곽선. */
+:root {
+  --me-d: #1d3aa8;
+  --me-l: #dbe5ff;
+  --enemy-d: #a8261f;
+  --enemy-l: #ffe0dc;
+  --gold-d: #c9810b;
+  --gold-l: #fff1c9;
+  --good-d: #127a47;
+  --good-l: #d5f5e3;
+  --bg: #bfe3ff;
+  --panel: #fffaf0;
+  --panel-2: #fff1d6;
+  --line: #e6d3ad;
+  --ink: #1b2340;
+  --text: #1b2340;
+  --muted: #4a5276;
+  --me: #2f5bea;
+  --enemy: #e0413b;
+  --mint: #1fa463;
+  --mint-l: #d5f5e3;
+  --blue-l: #dbe5ff;
+  --vio-l: #ffe0dc;
+  --gold: #f5b324;
+  --good: #1fa463;
+  --mana: #2f5bea;
+  --tank: var(--me);
+  --dps: var(--enemy);
+  --support: var(--good);
+  --radius: 16px;
+  --outline: 2.5px solid var(--ink);
+  --head: "Jua", "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 배경: 모바일 세로 화면 한 장에 맞춘 배경 하나를 게임 전체에 고정 (폭이 넓은 화면에서는 가운데 모바일 영역만 사용) */
+html, body { background: #1b2340; }
+body {
+  color: var(--text);
+  font-family: "Gowun Dodum", "Pretendard", "Malgun Gothic", sans-serif;
+}
+#app {
+  position: relative;
+  min-height: 100dvh;
+  background: #bfe3ff url("assets/ui2/bg_lobby.png") center bottom / cover no-repeat;
+  box-shadow: 0 3px 0 rgba(27,35,64,0.25);
+}
+@media (min-width: 441px) { #app { min-height: 100dvh; } }
+/* 화면별 기존 배경 리소스 */
+body:has(.screen.game) #app { background-image: url("assets/ui2/bg_ingame.png"); }
+body:has(.matching) #app { background-image: url("assets/ui2/bg_match.png"); }
+body:has(.result) #app { background-image: url("assets/ui2/bg_result.png"); }
+.home { padding-bottom: 86px; }
+.tabbar { max-width: 440px; }
+
+h1, h2, h3, .phase-title, .arena-name, .result-big, .timer, .cc-name, .cd-meta h3, .battle-btn, .primary, .reward-label { font-family: var(--head); font-weight: 400; letter-spacing: 0; }
+
+/* ── 버튼: 알약형 9-slice ── */
+button { color: var(--ink); }
+.primary, .battle-btn, .gem-btn, .up-btn, .ghost {
+  background: none; box-shadow: none; border-radius: 0;
+  border-style: solid; border-width: 0 30px; border-color: transparent;
+  border-image-slice: 0 90 fill; border-image-width: 0 30px; border-image-repeat: stretch;
+  filter: none; font-family: var(--head);
+}
+.primary, .battle-btn { border-image-source: url("assets/ui2/btn_blue.png"); color: #fff; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.gem-btn, .up-btn { border-image-source: url("assets/ui2/btn_mint.png"); color: #fff; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.ghost { border-image-source: url("assets/ui2/btn_white.png"); color: var(--ink); }
+.primary { font-size: 18px; padding: 12px 6px 16px; }
+.battle-btn { font-size: 30px; padding: 16px 6px 22px; min-height: 84px; }
+.up-btn.poor { filter: saturate(0.3); }
+button:disabled { opacity: 0.5; }
+
+/* ── 홈 ── */
+.topbar { padding: 4px 2px; }
+.avatar { position: relative; width: 46px; height: 46px; background: var(--blue-l); border: 0; border-radius: 50%; color: var(--ink); font-family: var(--head); }
+.avatar .av-frame { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); object-fit: contain; }
+.avatar span { position: relative; z-index: 1; }
+.topbar .pl span { color: var(--me); }
+.cur { background: var(--panel); border: var(--outline); color: var(--ink); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.arena-card { padding: 4px 4px 8px; text-align: center; color: var(--ink); }
+.arena-crest img { width: 150px; height: 150px; object-fit: contain; margin: -50px auto -6px; display: block; filter: drop-shadow(0 3px 0 rgba(27,35,64,0.25)); }
+.arena-no, .arena-next { color: var(--muted); }
+.arena-name { font-size: 30px; color: var(--ink); }
+.arena-prog { background: var(--blue-l); border: 2px solid var(--ink); height: 14px; border-radius: 8px; }
+.arena-prog i { background: var(--gold); }
+.seg { padding: 2px; display: flex; gap: 6px; }
+.seg button { border-radius: 12px; color: var(--muted); font-family: var(--head); font-size: 15px; }
+.seg button.on { background: var(--me); color: #fff; box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.slot { background: url("assets/ui2/frame_slot.png") center / 100% 100% no-repeat; border: 0; border-radius: 0; }
+.slot.empty { color: var(--muted); opacity: 0.85; }
+.slot .slot-lock img { width: 22px; height: 22px; }
+.slot-foot { background: var(--ink); color: #fff; }
+.slot-foot.open { background: var(--mint); color: #fff; }
+.slot.ready { animation: none; }
+@keyframes readyGlowMint { 50% { filter: drop-shadow(0 3px 0 rgba(27,35,64,0.25)); } }
+.dev { color: var(--muted); }
+.dev button { background: var(--panel); border: 1.5px solid var(--line); color: var(--muted); }
+.tabbar { background: var(--panel); border-top: var(--outline); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.tabbar button { color: var(--muted); font-family: var(--head); font-size: 14px; }
+.tabbar button .ti { width: 34px; height: 34px; display: grid; place-items: center; filter: saturate(0.4); }
+.tabbar button .ti img { width: 100%; height: 100%; object-fit: contain; }
+.tabbar button.on { background: var(--blue-l); color: var(--me); }
+.tabbar button.on .ti { filter: none; transform: scale(1.18) translateY(-3px); }
+.tabbar .badge { background: var(--enemy); }
+
+/* 카드 탭 */
+.tile { background: var(--panel-2); border: 3px solid var(--rc); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.tile.unowned { border-color: var(--line); }
+.t-name { color: var(--muted); }
+.t-lv { color: var(--ink); }
+.tile .t-prog, .cc-prog, .t-prog { background: var(--blue-l); border: 1.5px solid var(--ink); }
+.cc-prog span, .t-prog span { color: #fff; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.t-up { background: var(--mint); color: #fff; }
+.r-common { --rc: #8a93b5; }
+.r-rare { --rc: #2f5bea; }
+.r-epic { --rc: #9b3fd6; }
+.r-legend { --rc: #f5b324; }
+
+/* 모달 */
+.modal { background: rgba(27,35,64, 0.45); }
+.sheet { color: var(--ink); }
+.sheet-close { color: var(--muted); }
+.cd-art { background: var(--panel-2); }
+.stats td { border-bottom-color: var(--line); }
+.chest-open { background: url("assets/ui2/bg_result.png") center / cover; }
+.co-amt { color: var(--gold); }
+.co-name, .co-hint { color: var(--ink); }
+.co-skip { background: var(--panel); border: var(--outline); }
+.cc-front { background: var(--panel-2); }
+.sum-card { background: var(--panel-2); }
+
+/* ── 매칭 ── */
+.matching { gap: 22px; }
+.mm-vs { display: flex; align-items: center; gap: 10px; }
+.mm-av { position: relative; width: 108px; height: 108px; display: grid; place-items: center; font-family: var(--head); font-size: 30px; border-radius: 50%; }
+.mm-av.me { background: var(--blue-l); color: var(--me); }
+.mm-av.opp { background: var(--vio-l); color: var(--enemy); }
+.mm-av .av-frame { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); object-fit: contain; }
+.mm-av span { position: relative; z-index: 1; }
+.mm-mid { position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+.mm-vs-ic { width: 84px; height: 84px; object-fit: contain; }
+.mm-mid .spinner { position: absolute; inset: 6px; width: auto; height: auto; border-color: transparent; border-top-color: var(--mint); }
+.mm-text { font-family: var(--head); font-size: 18px; color: var(--ink); background: var(--panel); border: var(--outline); border-radius: 30px; padding: 8px 18px; }
+.spinner { border-color: var(--blue-l); border-top-color: var(--me); }
+
+/* ── 인게임 HUD ── */
+.hud {
+  background: none; border-radius: 0; color: var(--ink);
+  border: 14px solid transparent; border-width: 10px 26px;
+  border-image: url("assets/ui2/bar_header.png") 40 120 fill / 10px 26px stretch;
+}
+.hud .me b { color: var(--me); }
+.hud .opp b { color: var(--enemy); }
+.hud .opp small, .hud-mid { color: var(--muted); }
+.timer { color: var(--ink); font-size: 26px; }
+.timer.low { color: var(--enemy); }
+.dots { color: var(--mint); }
+.phase-title { color: var(--ink); font-size: 22px; }
+.phase-title span { color: var(--muted); font-family: "Gowun Dodum", sans-serif; }
+
+/* 분배 카드: 카드 프레임 */
+.card {
+  background: var(--panel) padding-box; border-radius: 0;
+  border: 16px solid transparent; border-image: url("assets/ui2/frame_card_blue.png") 48 / 16px stretch;
+  padding: 2px; color: var(--ink);
+}
+.card.chosen { border-image-source: url("assets/ui2/frame_card_mint.png"); box-shadow: none; filter: drop-shadow(0 3px 0 rgba(27,35,64,0.25)); }
+.card.gone { border-image-source: url("assets/ui2/frame_card_violet.png"); }
+.card .art { background: var(--panel-2); border-radius: 10px; }
+.card .name b { color: var(--me); }
+.card .meta { color: var(--muted); }
+.card .tag { background: var(--ink); color: #fff; }
+.pair-hint { color: var(--ink); }
+.status .ok { color: var(--mint); }
+
+/* 칩 */
+.chip { background: var(--panel); color: var(--ink); border: 2px solid var(--line); border-left: 5px solid var(--muted); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.chip b { color: var(--me); }
+.chip.role-tank { border-left-color: var(--tank); }
+.chip.role-dps { border-left-color: var(--dps); }
+.chip.role-support { border-left-color: var(--support); }
+.chip.hidden { background: var(--ink); color: #fff; border-color: var(--ink); }
+.empty { color: var(--muted); }
+
+/* ── 전장 ── */
+.arena { border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 3px 0 rgba(27,35,64,0.25); background-color: #dbe5ff; overflow: visible; }
+.arena.has-bg { background-color: #dbe5ff; }
+.arena .cell { border-color: rgba(27,35,64, 0.06); }
+.arena .cell.mine.target { background: rgba(47,91,234, 0.10); }
+.arena .cell.mine.hover { background: rgba(31,164,99, 0.25); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.arena .midline { background: var(--gold); box-shadow: 0 3px 0 rgba(27,35,64,0.25); animation: none; }
+.arena .veil { background: rgba(255,224,220, 0.72); color: var(--enemy); font-family: var(--head); font-size: 18px; border-radius: 16px 16px 0 0; }
+.arena .veil small { color: var(--muted); font-family: "Gowun Dodum", sans-serif; }
+.opp-ready { color: var(--mint); }
+.unit .shadow { background: radial-gradient(ellipse, rgba(27,35,64, 0.35), transparent 70%); }
+.unit.me .shadow { box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.unit.enemy .shadow { box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.unit .spr { filter: drop-shadow(0 3px 0 rgba(27,35,64,0.25)); }
+.unit .lv { background: var(--ink); color: #fff; }
+.unit .hp, .unit .mp { background: rgba(27,35,64, 0.55); border: 1px solid var(--ink); }
+.unit.me .hp i { background: var(--me); }
+.unit.enemy .hp i { background: var(--enemy); }
+.unit .mp i { background: #1fa463; }
+.unit.selected .body { filter: drop-shadow(0 3px 0 rgba(27,35,64,0.25)); }
+.float { text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.float.crit { color: #fff1c9; }
+.float.heal { color: #d5f5e3; }
+.float.skill { background: rgba(27,35,64, 0.8); color: #fff; }
+.overlay .banner { background: var(--panel); border: var(--outline); color: var(--muted); box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.banner b { font-family: var(--head); font-weight: 400; }
+.banner.win b { color: var(--gold); text-shadow: none; }
+.banner.lose b { color: var(--enemy); }
+.banner.draw b { color: var(--ink); }
+.bench .chip.selected { outline: 3px solid var(--mint); }
+
+/* ── 결과 ── */
+.result { color: var(--ink); }
+.result-head { position: relative; display: grid; place-items: center; width: 100%; }
+.result-banner { width: min(92%, 380px); object-fit: contain; }
+.result-head .result-big { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -58%); color: #fff; font-size: 46px; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.result-big.win, .result-big.lose { color: #fff; }
+.result .trophy-line { color: var(--ink); background: var(--panel); border: var(--outline); border-radius: 30px; padding: 4px 16px; }
+.tdelta.up { color: var(--gold); }
+.tdelta.down { color: var(--enemy); }
+.reward-label { color: var(--gold); font-size: 22px; }
+.reward-chest-name { font-family: var(--head); }
+.reward-full { color: var(--muted); }
+.new-arena { color: var(--gold); }
+
+#toast { background: var(--ink); color: #fff; }
+
+/* ── 안내 말풍선 (기사의 여행 인게임 초상화와 말풍선 참고) ── */
+.guide { display: flex; align-items: center; gap: 8px; flex: none; position: relative; z-index: 110; }
+.guide-av {
+  width: 48px; height: 48px; flex: none; border-radius: 50%; overflow: hidden;
+  background: var(--blue-l); border: 2.5px solid var(--me); box-shadow: 0 3px 0 rgba(27,35,64,0.25);
+}
+.guide-av img { width: 130%; height: 130%; object-fit: cover; object-position: 50% 10%; margin: -8% 0 0 -15%; }
+.guide-bubble {
+  position: relative; flex: 1; min-height: 40px; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; padding: 6px 12px;
+  font-size: 13px; line-height: 1.4; color: var(--ink); box-shadow: 0 3px 0 rgba(27,35,64,0.25);
+}
+.guide-bubble::before {
+  content: ""; position: absolute; left: -8px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+  background: var(--panel); border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg);
+}
+.guide-bubble b { color: var(--me); }
+.guide-bubble img { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
+
+/* ── 배치 하단 도구 버튼 (기사의 여행 다시하기, 힌트, 되돌리기 버튼 참고) ── */
+.actions.tools { gap: 6px; align-items: stretch; }
+.actions.tools .tool {
+  flex: 0 0 auto; width: 68px; min-height: 52px; padding: 4px 2px; border-radius: 14px;
+  background: var(--panel); border: 2px solid var(--ink); box-shadow: 0 3px 0 rgba(27,35,64,0.25);
+  font-family: var(--head); font-size: 13px; color: var(--ink); position: relative;
+}
+.actions.tools .tool:disabled { opacity: 0.45; }
+.actions.tools .tool[data-badge]:not([data-badge=""])::after {
+  content: attr(data-badge); position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--enemy); color: #fff; font-size: 11px; line-height: 20px; font-family: "Gowun Dodum", sans-serif;
+}
+.actions.tools .ready-btn { flex: 1; min-height: 52px; font-size: 18px; }
+.bench .bench-label small { display: none; }
+
+/* ═════════ v3: 9:21 세로 화면, 글자 영역은 불투명, 초상화 카드 ═════════ */
+/* 화면: 480 × 1120 고정 프레임을 가운데에 두고 창에 맞춰 축소 */
+html, body { height: 100%; overflow: hidden; }
+#app {
+  position: absolute; left: 50%; top: 50%;
+  width: 480px; height: 1120px; max-width: none; min-height: 0; margin: 0;
+  padding: 12px 14px 14px; overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: 50% 50%;
+}
+.home { min-height: 100%; height: 100%; padding-bottom: 92px; overflow-y: auto; }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; transform: none; width: 100%; max-width: none; }
+.screen.game { height: 100%; }
+.screen.game.place, .screen.game.battle { height: 100%; }
+.center { min-height: 100%; }
+.modal, .chest-open, #toast { position: absolute; }
+
+/* 회색 작은 글씨 대신: 배지, 아이콘, 색 라벨 */
+.arena-no, .arena-next { color: var(--ink); font-size: 13px; }
+.tier-badge { display: inline-block; background: var(--me); color: #fff; border-radius: 10px; padding: 1px 9px; font-family: var(--head); font-size: 13px; margin-right: 4px; }
+.mode-badge { display: inline-block; background: var(--ink); color: #fff; border-radius: 9px; padding: 1px 8px; font-size: 12px; font-weight: 700; }
+.hud-mid { color: var(--ink); }
+.opp-tr { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; color: var(--ink); font-weight: 700; font-size: 13px; }
+.phase-title { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
+.pips { display: inline-flex; gap: 4px; }
+.pips i { width: 14px; height: 14px; border-radius: 50%; background: var(--panel); border: 2px solid var(--me); }
+.pips i.done { background: var(--me); }
+.pips i.now { background: var(--mint); border-color: var(--mint); }
+.turn-badge { margin-left: auto; background: var(--mint); color: #fff; font-family: var(--head); font-weight: 400; font-size: 15px; border-radius: 10px; padding: 1px 10px; }
+.status { display: none; }
+.card .meta { display: flex; gap: 8px; color: var(--ink); font-size: 12px; font-weight: 700; align-items: center; }
+.card .meta span { display: inline-flex; align-items: center; gap: 2px; }
+.card .meta .ico { width: 16px; height: 16px; }
+.card .meta .rng { background: var(--blue-l); border-radius: 8px; padding: 0 6px; }
+.card .skill { color: var(--ink); }
+
+/* 분배 목록: 색 라벨 + 초상화 카드 */
+.lists { display: flex; flex-direction: column; gap: 8px; }
+.lrow { display: flex; align-items: center; gap: 10px; }
+.lab { flex: none; width: 74px; text-align: center; font-family: var(--head); font-size: 14px; color: #fff; border-radius: 10px; padding: 3px 0; }
+.lab.mine { background: var(--me); }
+.lab.given { background: var(--enemy); }
+.lab.recv { background: var(--mint); }
+.pcards { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.pcard {
+  position: relative; width: 62px; height: 76px; border-radius: 10px; background: var(--panel); overflow: hidden;
+  border: 3px solid var(--me); box-shadow: 0 3px 0 rgba(27,35,64,0.25); display: block; flex: none;
+}
+.pcard.given { border-color: var(--enemy); }
+.pcard.recv { border-color: var(--mint); }
+.pcard.selected { box-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.pcard.empty { border-style: dashed; border-color: var(--line); background: #fff1d6; box-shadow: none; }
+.pcard .pc-art { position: absolute; inset: 0 0 18px; display: grid; place-items: center; background: var(--panel-2); }
+.pcard.given .pc-art { background: var(--enemy-l); }
+.pcard.recv .pc-art { background: var(--mint-l); }
+.pcard .pc-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.pcard .pc-lv { position: absolute; top: 2px; left: 2px; background: var(--ink); color: #fff; font-size: 10px; border-radius: 6px; padding: 0 4px; line-height: 15px; }
+.pcard .pc-name { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; line-height: 18px; text-align: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--me); white-space: nowrap; overflow: hidden; }
+.pcard.given .pc-name { background: var(--enemy); }
+.pcard.recv .pc-name { background: var(--mint); }
+.pcard.hidden { border-color: var(--ink); }
+.pcard.hidden .pc-art { inset: 0; background: var(--ink); }
+.pcard.hidden .pc-q { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-family: var(--head); font-size: 26px; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+
+/* 배치 대기석 */
+.bench { display: flex; align-items: center; gap: 10px; min-height: 100px; padding: 10px 12px; }
+.bench .pcard { cursor: grab; touch-action: none; }
+.bench-empty { font-family: var(--head); color: var(--mint); font-size: 16px; }
+.arena .veil { background: rgba(255,224,220, 0.35); backdrop-filter: none; -webkit-backdrop-filter: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.veil-badge { background: var(--panel); color: var(--enemy); border: 2px solid var(--enemy); border-radius: 12px; padding: 4px 12px; font-family: var(--head); font-size: 15px; }
+.opp-ready { background: var(--mint); color: #fff; border-radius: 12px; padding: 3px 12px; font-family: var(--head); font-size: 15px; }
+
+/* 배경 위에 바로 놓이던 제목과 문구도 불투명 바탕 위로 */
+.phase-title, .col-title {
+  background: var(--panel); border: 2px solid rgba(27,35,64, 0.55); border-radius: 14px; padding: 4px 12px;
+  color: var(--ink); font-family: var(--head);
+}
+.col-title small, .dp-title small {
+  background: var(--me); color: #fff; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 700; font-family: "Gowun Dodum", sans-serif;
+}
+.result .reward-chest, .result .reward-full, .result .new-arena {
+  background: var(--panel); border: 2px solid rgba(27,35,64, 0.55); border-radius: 20px; padding: 12px 28px;
+}
+.result .reward-full, .result .new-arena { color: var(--ink); font-size: 14px; padding: 8px 16px; }
+.reward-chest-name { color: var(--ink); }
+/* 로비: 세로로 긴 화면을 채우도록 상자 슬롯을 아래쪽으로 */
+.home .tab-body { flex: 1; display: flex; flex-direction: column; }
+.home .slots { margin-top: auto; }
+.home .battle-btn { margin-top: 18px; }
+.dev span { background: var(--panel); border-radius: 8px; padding: 1px 8px; color: var(--ink); }
+/* 고르지 않은 카드: 투명하게 흐리지 않고 불투명한 채로 채도만 낮춤 */
+.card.gone { opacity: 1; filter: saturate(0.2) brightness(0.97); transform: translateY(-4px) scale(0.97); }
+/* 로비 왼쪽 위 내 정보도 불투명 바탕 */
+.topbar .pl { background: var(--panel); border: 2px solid rgba(27,35,64, 0.55); border-radius: 22px; padding: 2px 12px 2px 2px; }
+
+/* 공통 PNG 패널. Pillow 실측: 외곽 여백 4px, 직선 잉크 약 4px.
+   흰 패널 보석은 30px 안쪽, sky 곡선/하이라이트는 40px 안쪽.
+   원본 slice를 화면에서 1/2로 표시해 외곽선을 약 2px로 유지한다.
+   border-image의 가운데 fill을 생략하거나 border:로 뒤에서 초기화하지 않는다. */
+.deck, .deck-panel, .arena-card, .seg, .sheet, .cd-skill, .stats,
+.chest-info ul, .unit-info, .topbar .pl, .cur, .mm-text,
+.phase-title, .col-title, .pair-hint, .center-hint, .result-score,
+.result .trophy-line, .result .reward-chest, .result .reward-full, .result .new-arena,
+.co-gold, .co-card, .co-summary, .co-hint, .overlay .banner, .guide-bubble {
+  background: none;
+  border: 16px solid transparent;
+  border-radius: 0;
+  border-image: url("assets/ui2/panel_white.png") 32 fill / 16px / 0 stretch;
+  padding: 4px 8px;
+  box-shadow: none;
+  color: var(--ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lists, .bench, .card-grid {
+  background: none;
+  border: 20px solid transparent;
+  border-radius: 0;
+  border-image: url("assets/ui2/panel_sky.png") 40 fill / 20px / 0 stretch;
+  padding: 4px;
+  box-shadow: none;
+}
+.arena-card { margin-top: 46px; padding: 4px 8px 8px; }
+.seg { padding: 0; border-width: 12px; border-image-width: 12px; }
+.topbar .pl, .cur { border-width: 10px; border-image-width: 10px; padding: 2px 4px; min-width: 0; }
+.topbar .pl { gap: 6px; }
+.topbar .pl > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+.phase-title, .col-title, .result-score, .pair-hint, .center-hint, .co-hint {
+  border-width: 12px; border-image-width: 12px; padding: 2px 8px;
+}
+.phase-title, .col-title, .hud, .guide, .lists, .deck-panel, .card-grid, .seg, .arena-card, .slots { flex-shrink: 0; }
+.guide-bubble { border-width: 12px; border-image-width: 12px; padding: 2px 6px; }
+.guide-bubble::before { display: none; }
+.unit-info:empty, .pair-hint:empty, .co-hint:empty { display: none; }
+.sheet { padding: 8px 10px; max-height: 94%; max-width: 460px; }
+/* collapsed table borders suppress border-image in browsers */
+.stats { border-collapse: separate; border-spacing: 0; overflow: visible; padding: 2px; }
+.stats tr:last-child td { border-bottom: 0; }
+.slot, .slot.empty {
+  background: none; border: 12px solid transparent; border-radius: 0;
+  border-image: url("assets/ui2/frame_slot.png") 40 fill / 12px / 0 stretch;
+  padding: 0; opacity: 1; color: var(--ink);
+}
+.slot .slot-img { inset: 0 0 18px; }
+.slot-foot.timer { font-size: 11px; }
+/* HUD 실측: 상하 16px 여백 + 9px 잉크, 좌우 보석 끝 116px.
+   40/120 slice는 장식을 보존한다. 출력 배율은 상하/좌우 모두 1/4. */
+.hud {
+  background: none; border-radius: 0; border: solid transparent; border-width: 10px 30px;
+  border-image: url("assets/ui2/bar_header.png") 40 120 fill / 10px 30px / 0 stretch;
+  padding: 6px 2px; box-shadow: none;
+}
+.hud > div { min-width: 0; overflow-wrap: anywhere; }
+/* 카드 원본 중심 alpha=0: fill만으로 채워지지 않으므로 흰 바탕 유지.
+   48px slice는 21~29px 프레임과 코너 장식을 함께 보존한다. */
+.card { background: var(--panel); border-radius: 12px; border-color: transparent; }
+.card.chosen, .card.gone { border-color: transparent; }
+.gem-btn, .up-btn { color: var(--ink); text-shadow: none; }
+.result { height: 100%; overflow-y: auto; padding: 12px 0; }
+.result > * { flex-shrink: 0; max-width: 100%; }
+.result .reward-chest { min-width: 240px; }
+.result-score { text-align: center; }
+.co-gold, .co-card { min-width: 220px; }
+.cc-count { color: var(--gold); }
+.cc-lv, .cc-new, .sc-n, .sc-new, .co-left { color: #fff; }
+.co-summary { padding: 8px; max-height: 100%; overflow-y: auto; }
+.co-hint { animation: none; }
+/* body에 삽입되는 모달도 게임과 같은 480x1120 좌표계를 사용한다. */
+.modal, .chest-open {
+  position: fixed; inset: auto; left: 50%; top: 50%; width: 480px; height: 1120px;
+  transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: center;
+}
+.co-stage { width: 420px; height: 680px; }
+.screen.game:not(.place):not(.battle) { overflow-y: auto; }
+
+/* 의미별 강조색과 단색 상태 표시 */
+.slot-foot.timer { background: var(--gold); color: var(--ink); }
+.arena-prog { background: var(--gold-l); }
+.cc-prog i, .t-prog i { background: var(--gold); }
+.cc-prog.full i, .t-prog.full i { background: var(--good); }
+.cc-prog span, .t-prog span { color: var(--ink); text-shadow: none; }
+.result-head .result-big.win { color: #fff; text-shadow: 0 3px 0 rgba(27,35,64,0.25); }
+.card.chosen { filter: none; box-shadow: 0 3px 0 var(--gold-d); }
+.card.gone { filter: none; }
+.unit.selected .body { filter: drop-shadow(0 3px 0 var(--good-d)); }
+.arena .midline { background: var(--gold); box-shadow: none; }
+.tile.can-up { box-shadow: 0 3px 0 var(--good-d); }
+.co-card.shine .cc-front { box-shadow: 0 3px 0 var(--gold-d); }

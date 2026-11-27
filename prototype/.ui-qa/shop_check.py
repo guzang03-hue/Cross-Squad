@@ -1,0 +1,40 @@
+﻿import sys,json
+from pathlib import Path
+sys.path.insert(0,str(Path('.ui-qa/deps').resolve()))
+from playwright.sync_api import sync_playwright
+out=Path('.ui-qa/screenshots')
+errors=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',headless=True)
+ page=b.new_page(viewport={'width':480,'height':1120},device_scale_factor=1)
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto('http://127.0.0.1:5590')
+ page.evaluate('localStorage.clear()')
+ page.reload()
+ page.locator('[data-tab="shop"]').click()
+ page.wait_for_selector('.deal')
+ page.evaluate('document.fonts.ready')
+ page.wait_for_timeout(400); page.screenshot(path=str(out/'shop.png'))
+ print(page.locator('.shop').evaluate('(e)=>({height:e.clientHeight,scroll:e.scrollHeight,width:e.clientWidth,scrollWidth:e.scrollWidth})'))
+ print(page.locator('.shop img').evaluate_all('(xs)=>xs.map(e=>({src:e.getAttribute("src"),natural:[e.naturalWidth,e.naturalHeight],size:[e.width,e.height]}))'))
+ page.locator('.shop').evaluate('(e)=>e.scrollTop=e.scrollHeight')
+ page.wait_for_timeout(400); page.screenshot(path=str(out/'shop-bottom.png'))
+ page.locator('.shop').evaluate('(e)=>e.scrollTop=0')
+ page.get_by_role('button',name='무료',exact=True).click()
+ page.wait_for_selector('.buy-done')
+ page.wait_for_timeout(400); page.screenshot(path=str(out/'shop-buy.png'))
+ page.locator('#mClose').click()
+ page.locator('[data-chest]').first.click()
+ page.wait_for_selector('.buy-confirm')
+ page.wait_for_timeout(400); page.screenshot(path=str(out/'shop-confirm.png'))
+ page.locator('#mClose').click()
+ page.set_viewport_size({'width':360,'height':780})
+ page.evaluate('localStorage.clear()')
+ page.reload()
+ page.locator('[data-tab="shop"]').click()
+ page.wait_for_selector('.deal')
+ page.wait_for_timeout(400); page.screenshot(path=str(out/'shop-360.png'))
+ print('PAGEERROR',errors)
+ assert not errors
+ b.close()
+

@@ -1,0 +1,362 @@
+[
+  {
+    "file": "banner_draw.png",
+    "size": [
+      768,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "banner_lose.png",
+    "size": [
+      768,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "banner_win.png",
+    "size": [
+      768,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "bar_header.png",
+    "size": [
+      1024,
+      160
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "bg_ingame.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "bg_lobby.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "bg_match.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "bg_result.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "board_arena.png",
+    "size": [
+      512,
+      1024
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "btn_blue.png",
+    "size": [
+      512,
+      144
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "btn_mint.png",
+    "size": [
+      512,
+      144
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "btn_violet.png",
+    "size": [
+      512,
+      144
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "btn_white.png",
+    "size": [
+      512,
+      144
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "card_back.png",
+    "size": [
+      256,
+      352
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_common.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_common_open.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_epic.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_epic_open.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_legend.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_legend_open.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_rare.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "chest_rare_open.png",
+    "size": [
+      384,
+      384
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "crest_arena.png",
+    "size": [
+      512,
+      512
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_avatar_blue.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_avatar_violet.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_card_blue.png",
+    "size": [
+      256,
+      352
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_card_mint.png",
+    "size": [
+      256,
+      352
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_card_violet.png",
+    "size": [
+      256,
+      352
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "frame_slot.png",
+    "size": [
+      192,
+      192
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_gem.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_gold.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_heart.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_lock.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_shield.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_star.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_sword.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_tab_battle.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_tab_cards.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_tab_shop.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_timer.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_trophy.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ic_vs.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "panel_sky.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "panel_white.png",
+    "size": [
+      256,
+      256
+    ],
+    "alpha_preserved": true
+  },
+  {
+    "file": "ribbon_banner.png",
+    "size": [
+      768,
+      192
+    ],
+    "alpha_preserved": true
+  }
+]

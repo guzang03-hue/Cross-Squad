@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "file": "proj_arrow.png",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "file": "proj_bolt.png",
+      "width": 128,
+      "height": 32
+    },
+    {
+      "file": "proj_orb.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "proj_holy.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "proj_leaf.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "proj_ice.png",
+      "width": 96,
+      "height": 32
+    },
+    {
+      "file": "proj_poison.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "proj_snipe.png",
+      "width": 192,
+      "height": 48
+    },
+    {
+      "file": "hit_spark.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "crit_burst.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "smoke_puff.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "death_soul.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "spawn_ring.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "taunt_ring.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "shield_bubble.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "gust.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "pierce_streak.png",
+      "width": 384,
+      "height": 96
+    },
+    {
+      "file": "cross_blast.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "heal_burst.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "quake_ring.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "rage_aura.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "guard_dome.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "poison_cloud.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "ice_block.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "slash_red.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "nature_ring.png",
+      "width": 384,
+      "height": 384
+    }
+  ],
+  "sheets": [
+    {
+      "file": "../_sheets/fx_sheet1.png",
+      "columns": 4,
+      "rows": 4
+    },
+    {
+      "file": "../_sheets/fx_sheet2.png",
+      "columns": 4,
+      "rows": 3
+    }
+  ],
+  "notes": [
+    "Sheet 1 generated with a pale matte; removed during slicing. Raw sheets preserved."
+  ]
+}

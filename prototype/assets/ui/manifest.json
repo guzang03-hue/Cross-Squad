@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "file": "chest_common.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_rare.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_epic.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_legend.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_common_open.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_rare_open.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_epic_open.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "chest_legend_open.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "gold.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "gem.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "trophy.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "burst.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "card_back.png",
+      "width": 192,
+      "height": 256
+    }
+  ],
+  "sheets": [
+    {
+      "file": "assets/_sheets/ui_sheet1.png",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "assets/_sheets/ui_sheet2.png",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}
