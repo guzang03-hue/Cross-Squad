@@ -5,15 +5,20 @@
   const CS = (root.CS = root.CS || {});
   const ROWS = 8;
   const COLS = 4;
-  // 기획서 2-2: 전멸로만 승패, 제한 시간 60초 [가정] 안에 전멸이 없으면 무승부
-  const MAX_T = 600; // 100ms × 600 = 60초
-  // 20초 경과 시 2배속, 40초 경과 시 4배속 (게임 시간 1틱이 실제로 걸리는 시간 배율)
+  // 기획서 2.4: 전멸로만 승패, 제한 시간은 실제 시간 60초 [가정], 그 안에 전멸이 없으면 무승부
+  // 배속은 실제 시간 기준: 0~20초 1배, 20~40초 2배, 40~60초 4배
+  // 1틱 = 게임 시간 0.1초라서 게임 시간으로는 20 + 40 + 80 = 140초 = 1,400틱
+  const MAX_T = 1400;
   CS.BATTLE_MAX_TICKS = MAX_T;
-  CS.battleSpeedAt = function (t) { return t >= 400 ? 4 : t >= 200 ? 2 : 1; };
+  CS.BATTLE_REAL_SEC = 60;
+  // t번째 틱의 배속 (게임 시간 20초 = 200틱, 60초 = 600틱에서 바뀜)
+  CS.battleSpeedAt = function (t) { return t >= 600 ? 4 : t >= 200 ? 2 : 1; };
+  // 1~ticks번째 틱을 재생하는 데 걸리는 실제 시간 (ms)
   CS.battleRealMs = function (ticks) {
-    let ms = 0;
-    for (let t = 1; t <= ticks; t++) ms += 100 / CS.battleSpeedAt(t);
-    return ms;
+    const a = Math.min(ticks, 199);
+    const b = Math.min(Math.max(ticks - 199, 0), 400);
+    const c = Math.max(ticks - 599, 0);
+    return a * 100 + b * 50 + c * 25;
   };
   // A 진영(아래) 기준: 앞(위) → 뒤 → 왼 → 오 → 대각선. B 진영은 180° 회전한 순서를 쓴다.
   const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]];

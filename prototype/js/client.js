@@ -1118,7 +1118,8 @@
       if (replay.t >= replay.ticks) finishReplay(false);
     }
     const tm = document.getElementById('timer');
-    if (tm && replay) tm.textContent = Math.max(0, CS.BATTLE_MAX_TICKS / 10 - Math.floor(replay.t / 10));
+    // 남은 시간은 실제 시간 기준 (배속이 붙어도 1초에 1씩 줄어듦)
+    if (tm && replay) tm.textContent = Math.max(0, CS.BATTLE_REAL_SEC - Math.floor(CS.battleRealMs(replay.t) / 1000));
     if (replay && !replay.done) replay.raf = requestAnimationFrame(frame);
   }
 
