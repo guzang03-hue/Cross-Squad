@@ -147,6 +147,7 @@
     resolveTurn(now) {
       if (this.phase !== 'draft') return;
       const t = this.turn;
+      const gifts = [];
       for (const uid of this.order) {
         const P = this.p[uid];
         const O = this.p[this.opp(uid)];
@@ -156,7 +157,10 @@
         P.hand.push(mine);
         P.picks.push({ cardId: mine.cardId, level: mine.level, auto: !P.picked });
         P.given.push(pair[1 - idx]);
-        const gift = this.makeUnit(pair[1 - idx], O.uid);
+        gifts.push([O, this.makeUnit(pair[1 - idx], O.uid)]);
+      }
+      // 양측 모두 같은 순서: 고른 병사 다음에 상대가 준 병사 (자동 배치 처리 순서, 부록 A-1)
+      for (const [O, gift] of gifts) {
         O.hand.push(gift);
         O.received.push({ unit: gift, turn: t });
       }

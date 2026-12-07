@@ -636,6 +636,7 @@
       el.classList.add('placing');
       if (place.selected === u.id) el.classList.add('selected');
       setPos(el, 4 + p[0], p[1]);
+      el.style.setProperty('--place-z', el.style.zIndex);
       arena.appendChild(el);
       renderSprite({ el, cardId: u.cardId, view: 'back', pose: 'idle', flip: false }); // 적 진영(위)을 바라봄
     }
@@ -1158,6 +1159,11 @@
     const ov = document.getElementById('overlay');
     if (!ov) return;
     if (pub.phase === 'roundEnd') {
+      for (const side of ['me', 'opp']) {
+        document.querySelectorAll(`.hud .hs.${side} .wins > i`).forEach((star, i) => {
+          star.classList.toggle('on', i < pub.score[pub[side].side]);
+        });
+      }
       if (replay && !replay.done) finishReplay(true);
       const w = pub.battle.winner;
       const cls = w === 'draw' ? 'draw' : w === pub.me.side ? 'win' : 'lose';

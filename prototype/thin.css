@@ -506,6 +506,11 @@ html.bigtext .tile .t-prog { left: -6px !important; right: -6px !important; }
 .dp-pick button .lk, .deck-tabs .dtab .lk { width: 32px !important; margin: -12px -3px -12px -9px; }
 /* 전투 스프라이트 54x54 도트: 화면 픽셀 정수배로 (480 기준 2배 = 108px) */
 .unit .spr { width: 108px !important; height: 108px !important; }
+/* Keep placement levels inside their cells and above every soldier sprite. */
+.screen.place .unit { z-index: auto !important; }
+.screen.place .unit .body, .screen.place .unit .shadow { z-index: var(--place-z, 10); }
+.screen.place .unit .bars { inset: 0; z-index: 30; }
+.screen.place .unit .bars .lv { left: 9px; top: auto; bottom: 3px; }
 
 /* 전투, 배치: 보드를 48px 내려 점수판 아래 상대 관중석과 깃발이 보이게 */
 .screen.battle .arena, .screen.place .arena { margin-top: 48px !important; }
